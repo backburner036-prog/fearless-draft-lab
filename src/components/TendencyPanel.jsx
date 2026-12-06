@@ -3,7 +3,7 @@
  * Weeks 2-4: this panel becomes the live sidebar next to the draft board. */
 
 function pct(x) {
-  return `${(x * 100).toFixed(1)}%`
+  return `${(x * 100).toFixed(0)}%`
 }
 
 function ChampTable({ rows, limit = 10, showWins = true, usedSet }) {

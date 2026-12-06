@@ -9,7 +9,25 @@
 
 export const PHASES = ['Ban 1', 'Pick 1', 'Ban 2', 'Pick 2']
 export const PHASE_LENGTH = 30 // seconds per phase step (wireframe §5.7)
+// Pick slots are filled in PICK ORDER, not by role: slot i holds the team's
+// i-th pick, whatever its real role is (QC Major, Week 2 fix). The label
+// shown for a filled slot is champion.role (see roleOf), never this list.
 export const PICK_ROLES = ['Top', 'Jungle', 'Mid', 'ADC', 'Support']
+
+// Roles appearing 2+ times in one team's picks, e.g. [{ role: 'Top',
+// count: 3, champions: ['Rumble', 'Nasus', 'Camille'] }]. The engine never
+// rejects such a draft — the board + summary only warn about it (QC Major).
+export function duplicateRoles(picks) {
+  const byRole = new Map()
+  for (const c of picks ?? []) {
+    const role = c.role ?? 'Mid'
+    if (!byRole.has(role)) byRole.set(role, [])
+    byRole.get(role).push(c.champion)
+  }
+  return [...byRole.entries()]
+    .filter(([, champs]) => champs.length >= 2)
+    .map(([role, champions]) => ({ role, count: champions.length, champions }))
+}
 
 // Ban B,R,B,R,B,R -> Pick B,R,R,B,B,R -> Ban R,B,R,B -> Pick R,B,B,R
 // = 10 bans + 10 picks.

@@ -1,13 +1,15 @@
-/* DraftBoard — wireframe §5.2. Blue board + Red board: 5 pick slots (role
- * labelled, filled in pick order) + 5 ban slots each. The active turn's slot
+/* DraftBoard — wireframe §5.2. Blue board + Red board: 5 pick slots (filled
+ * in PICK ORDER, labelled with each champion's REAL role — QC Major, Week 2
+ * fix: slot i is NOT PICK_ROLES[i]) + 5 ban slots each. A visible warning
+ * flags a team with 2+ champions sharing one role. The active turn's slot
  * pulses (CSS) with a YOUR PICK / ENEMY label. */
-import { PICK_ROLES } from '../engine/draft.js'
+import { PICK_ROLES, duplicateRoles } from '../engine/draft.js'
 import { ROLE_COLORS } from '../data/champion-roles.js'
 import { monogram } from '../utils/champions.js'
 
-function PickSlot({ champion, role, index, active, activeLabel }) {
+function PickSlot({ champion, index, active, activeLabel, duplicated }) {
   return (
-    <div className={`pick-slot${active ? ' active' : ''}${champion ? ' filled' : ''}`}>
+    <div className={`pick-slot${active ? ' active' : ''}${champion ? ' filled' : ''}${duplicated ? ' dup-role' : ''}`}>
       {active ? <span className="slot-turn-label">{activeLabel}</span> : null}
       {champion ? (
         <>
@@ -15,11 +17,11 @@ function PickSlot({ champion, role, index, active, activeLabel }) {
             {monogram(champion.champion)}
           </span>
           <span className="slot-name">{champion.champion}</span>
-          <span className="slot-role">{role}</span>
+          <span className="slot-role">{champion.role}</span>
         </>
       ) : (
         <>
-          <span className="slot-empty">{role.slice(0, 3).toUpperCase()}</span>
+          <span className="slot-empty">PICK {index + 1}</span>
           <span className="slot-role">Pick {index + 1}</span>
         </>
       )}
@@ -44,25 +46,32 @@ function BanSlot({ champion, active }) {
 
 function TeamBoard({ side, picks, bans, activePickIndex, activeBanIndex, activeLabel, isUser }) {
   const label = side === 'blue' ? 'BLUE' : 'RED'
+  const dups = duplicateRoles(picks)
+  const dupRoles = new Set(dups.map((d) => d.role))
   return (
     <div className={`team-board team-${side}`}>
       <h3>
         <span className="team-dot" /> {label} SIDE {isUser ? <span className="you-tag">YOU</span> : <span className="enemy-tag">ENEMY</span>}
       </h3>
+      {dups.map((d) => (
+        <p key={d.role} className="role-warning" role="alert">
+          ⚠ {d.count}× {d.role} — {d.champions.join(', ')} share one role
+        </p>
+      ))}
       <div className="ban-row" aria-label={`${label} bans`}>
         {Array.from({ length: 5 }, (_, i) => (
           <BanSlot key={i} champion={bans[i]} active={activeBanIndex === i} />
         ))}
       </div>
       <div className="pick-column">
-        {PICK_ROLES.map((role, i) => (
+        {Array.from({ length: PICK_ROLES.length }, (_, i) => (
           <PickSlot
-            key={role}
+            key={i}
             champion={picks[i]}
-            role={role}
             index={i}
             active={activePickIndex === i}
             activeLabel={activeLabel}
+            duplicated={Boolean(picks[i]) && dupRoles.has(picks[i].role)}
           />
         ))}
       </div>

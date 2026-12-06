@@ -3,17 +3,26 @@
  * Back to Setup. When the series is over: winner banner + per-game recap
  * + full-report export. */
 import { useState } from 'react'
-import { PICK_ROLES } from '../engine/draft.js'
+import { PICK_ROLES, duplicateRoles } from '../engine/draft.js'
 import { monogram } from '../utils/champions.js'
 
 function CompList({ side, picks }) {
+  const dups = duplicateRoles(picks)
+  const dupRoles = new Set(dups.map((d) => d.role))
   return (
     <div className={`summary-comp team-${side}`}>
       <h4>{side === 'blue' ? 'BLUE' : 'RED'} — {picks.length}/5</h4>
+      {dups.map((d) => (
+        <p key={d.role} className="role-warning" role="alert">
+          ⚠ {d.count}× {d.role} — {d.champions.join(', ')} share one role
+        </p>
+      ))}
       <ul>
-        {PICK_ROLES.map((role, i) => (
-          <li key={role}>
-            <span className="comp-role">{role}</span>
+        {Array.from({ length: PICK_ROLES.length }, (_, i) => (
+          <li key={i}>
+            <span className={`comp-role${picks[i] && dupRoles.has(picks[i].role) ? ' dup-role' : ''}`}>
+              {picks[i] ? picks[i].role : `Pick ${i + 1}`}
+            </span>
             {picks[i] ? (
               <span className="comp-champ">{monogram(picks[i].champion)} {picks[i].champion}</span>
             ) : (

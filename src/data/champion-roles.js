@@ -1,8 +1,8 @@
 /* Champion primary roles (pro play, patches 15.x-16.x).
  * The extracted GRID aggregates carry no role field, so this static map
  * (one primary role per champion) drives the role filter + pick-slot
- * assignment. 'Locke' is a best-guess assignment (new champion, role
- * not yet confirmed in the aggregate data) — verify before Week 4. */
+ * assignment. 'Locke' is confirmed Mid from 7 GRID games (Quid, Loki,
+ * Saint, AoJune, Skyy, Callme — all mid laners; QC Minor-1, Week 2 fix). */
 
 export const ROLES = ['Top', 'Jungle', 'Mid', 'ADC', 'Support']
 
@@ -78,7 +78,7 @@ export const CHAMPION_ROLES = {
   "Leona": "Support",
   "Lillia": "Jungle",
   "Lissandra": "Mid",
-  "Locke": "Jungle",
+  "Locke": "Mid",
   "Lucian": "ADC",
   "Lulu": "Support",
   "Lux": "Support",
