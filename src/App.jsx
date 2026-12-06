@@ -156,59 +156,62 @@ export default function App() {
     [draft, lockedSet, selected, isUserTurn, screen],
   )
 
+  // Latest-action refs so timeouts/intervals never use a stale closure.
+  // Declared BEFORE applyAction: Minor-5 moves the history push + next-state
+  // computation out of the setDraft updater (StrictMode double-invokes
+  // updaters, so a push inside one ran twice and setScreen ran inside it
+  // too). applyAction now reads draftRef.current once and commits once.
+  const applyActionRef = useRef(null)
+  const availableRef = useRef(available)
+  availableRef.current = available
+  const draftRef = useRef(draft)
+  draftRef.current = draft
+
   /* ---- core draft action ---- */
   const applyAction = useCallback(
     (champion, { auto = false } = {}) => {
-      setDraft((prev) => {
-        const cur = DRAFT_ORDER[prev.stepIndex]
-        if (!cur) return prev
-        if (usedNames.has(champion.champion) || lockedSet.has(champion.champion)) return prev
-        historyRef.current.push({
-          stepIndex: prev.stepIndex,
-          picks: prev.picks,
-          bans: prev.bans,
-          log: prev.log,
-          blueWinPct: prev.blueWinPct,
-          lastDelta: prev.lastDelta,
-          autoSteps: prev.autoSteps,
-        })
-        const impact = winRateImpact(
-          { kind: cur.kind, side: cur.side, champion },
-          { picks: prev.picks, bans: prev.bans },
-        )
-        const picks = {
-          blue: [...prev.picks.blue],
-          red: [...prev.picks.red],
-        }
-        const bans = { blue: [...prev.bans.blue], red: [...prev.bans.red] }
-        if (cur.kind === 'pick') picks[cur.side].push(champion)
-        else bans[cur.side].push(champion)
-        const nextIndex = prev.stepIndex + 1
-        const next = {
-          stepIndex: nextIndex,
-          picks,
-          bans,
-          log: [impact.label + (auto ? ' (AUTO)' : ''), ...prev.log].slice(0, 3),
-          blueWinPct: computeWinRate(picks, bans),
-          lastDelta: impact.delta,
-          autoSteps: auto ? [...prev.autoSteps, prev.stepIndex] : prev.autoSteps,
-        }
-        if (nextIndex >= DRAFT_ORDER.length) setScreen('summary')
-        return next
+      const prev = draftRef.current
+      const cur = DRAFT_ORDER[prev.stepIndex]
+      if (!cur) return
+      if (usedNames.has(champion.champion) || lockedSet.has(champion.champion)) return
+      historyRef.current.push({
+        stepIndex: prev.stepIndex,
+        picks: prev.picks,
+        bans: prev.bans,
+        log: prev.log,
+        blueWinPct: prev.blueWinPct,
+        lastDelta: prev.lastDelta,
+        autoSteps: prev.autoSteps,
       })
+      const impact = winRateImpact(
+        { kind: cur.kind, side: cur.side, champion },
+        { picks: prev.picks, bans: prev.bans },
+      )
+      const picks = {
+        blue: [...prev.picks.blue],
+        red: [...prev.picks.red],
+      }
+      const bans = { blue: [...prev.bans.blue], red: [...prev.bans.red] }
+      if (cur.kind === 'pick') picks[cur.side].push(champion)
+      else bans[cur.side].push(champion)
+      const nextIndex = prev.stepIndex + 1
+      const next = {
+        stepIndex: nextIndex,
+        picks,
+        bans,
+        log: [impact.label + (auto ? ' (AUTO)' : ''), ...prev.log].slice(0, 3),
+        blueWinPct: computeWinRate(picks, bans),
+        lastDelta: impact.delta,
+        autoSteps: auto ? [...prev.autoSteps, prev.stepIndex] : prev.autoSteps,
+      }
+      if (nextIndex >= DRAFT_ORDER.length) setScreen('summary')
+      setDraft(next)
       setSelected(null)
       setCanUndo(true)
     },
     [usedNames, lockedSet],
   )
-
-  // Latest-action refs so timeouts/intervals never use a stale closure.
-  const applyActionRef = useRef(applyAction)
   applyActionRef.current = applyAction
-  const availableRef = useRef(available)
-  availableRef.current = available
-  const draftRef = useRef(draft)
-  draftRef.current = draft
 
   const undo = useCallback(() => {
     const prev = historyRef.current.pop()
@@ -372,7 +375,7 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <div className="logo-mark">FDL</div>
-        <div>
+        <div className="app-header-title">
           <h1>Fearless Draft Lab</h1>
           <p className="subtitle">
             LoL draft simulator with Fearless Draft rules, opponent tendencies

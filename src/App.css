@@ -34,21 +34,28 @@
 .app-header {
   display: flex;
   gap: 16px;
-  align-items: flex-start;
+  align-items: center;
   flex-wrap: wrap;
-  padding-bottom: 20px;
+  height: 56px; /* wireframe §7 + mockup: header 56px */
+  padding-bottom: 0;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--line);
+}
+
+.app-header-title {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .logo-mark {
   flex: 0 0 auto;
-  width: 56px;
-  height: 56px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
   font-family: 'Chakra Petch', 'Inter', system-ui, sans-serif;
   font-weight: 800;
-  font-size: 20px;
+  font-size: 17px;
   letter-spacing: 1px;
   color: #06121f;
   background: var(--c9-blue);
@@ -58,7 +65,7 @@
 .app-header h1 {
   margin: 0;
   font-family: 'Chakra Petch', 'Inter', system-ui, sans-serif;
-  font-size: 30px;
+  font-size: 19px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -66,9 +73,12 @@
 }
 
 .subtitle {
-  margin: 6px 0 0;
+  margin: 0;
   max-width: 640px;
   color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .badge {
@@ -337,7 +347,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 48px;
+  min-height: 64px; /* Minor-4: 48px -> 64px */
   padding: 6px 8px;
   border: 1px dashed var(--line-strong);
   border-radius: 8px;
@@ -361,8 +371,8 @@
 }
 .slot-mono {
   flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border-radius: 6px;
