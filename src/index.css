@@ -6,6 +6,15 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
 
+/* QC D-2 (Week 3): border-box everywhere — matches mockup
+ * (docs/design/mockup.html:15). Without this, min-height is content-box:
+ * .pick-slot rendered 78px instead of 64px, header 57px instead of 56px. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
   color-scheme: dark;
   font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;

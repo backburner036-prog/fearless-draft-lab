@@ -36,7 +36,8 @@
   gap: 16px;
   align-items: center;
   flex-wrap: wrap;
-  height: 56px; /* wireframe §7 + mockup: header 56px */
+  min-height: 56px; /* wireframe §7 + mockup: header 56px; auto height so wrapped content grows instead of overflowing (QC D-1) */
+  height: auto;
   padding-bottom: 0;
   margin-bottom: 16px;
   border-bottom: 1px solid var(--line);
