@@ -1,10 +1,14 @@
-/* Fearless Draft Lab — global styles (Week 1).
- * Dark navy base from the design wireframe (docs/design/wireframe.md §2).
+/* Fearless Draft Lab — global styles (Week 2).
+ * Dark navy base from the design wireframe (docs/design/wireframe.md §2-§3).
+ * Fonts: Chakra Petch (display), Inter (body), JetBrains Mono (numbers) —
+ * Google Fonts import with system fallbacks, so the UI still renders offline.
  * Component styles live in src/App.css. */
+
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
 
 :root {
   color-scheme: dark;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -22,5 +26,5 @@ body {
 }
 
 code {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 }

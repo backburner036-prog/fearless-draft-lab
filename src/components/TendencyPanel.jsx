@@ -6,7 +6,7 @@ function pct(x) {
   return `${(x * 100).toFixed(1)}%`
 }
 
-function ChampTable({ rows, limit = 10, showWins = true }) {
+function ChampTable({ rows, limit = 10, showWins = true, usedSet }) {
   return (
     <table className="champ-table">
       <thead>
@@ -20,9 +20,12 @@ function ChampTable({ rows, limit = 10, showWins = true }) {
       </thead>
       <tbody>
         {rows.slice(0, limit).map((r, i) => (
-          <tr key={r.champion}>
+          <tr key={r.champion} className={usedSet?.has(r.champion) ? 'used' : ''}>
             <td>{i + 1}</td>
-            <td className="champ-name">{r.champion}</td>
+            <td className="champ-name">
+              {r.champion}
+              {usedSet?.has(r.champion) ? ' — used' : ''}
+            </td>
             <td>{r.picks}</td>
             <td>{pct(r.pick_rate)}</td>
             {showWins ? (
@@ -38,7 +41,25 @@ function ChampTable({ rows, limit = 10, showWins = true }) {
   )
 }
 
-function TendencyPanel({ champions, cloud9 }) {
+function TendencyPanel({ champions, cloud9, compact, opponent, usedSet }) {
+  // Compact mode (Week 2 sidebar, S2): opponent top picks + sample size only.
+  if (compact && opponent) {
+    return (
+      <section className="tendency-panel compact" aria-label="Opponent tendency panel">
+        <h3>Opponent tendencies — {opponent.team}</h3>
+        <p className="panel-sub">
+          {opponent.games} games · {opponent.wins}W–{opponent.games - opponent.wins}L · win rate{' '}
+          {pct(opponent.win_rate)}
+        </p>
+        <h4>Top picks</h4>
+        <ChampTable rows={opponent.top_picks} limit={5} usedSet={usedSet} />
+        <p className="panel-note">
+          n = {opponent.games} games. Rows dim when the champion is already
+          picked or banned in this draft.
+        </p>
+      </section>
+    )
+  }
   return (
     <section className="tendency-panel" aria-label="Opponent tendency panel">
       <h2>Opponent tendencies</h2>

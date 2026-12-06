@@ -13,17 +13,21 @@ LoL Macro Scouting & Draft Management System).
 ## What it does
 
 1. **Interactive draft simulator** — pick/ban phases, blue/red side, BO3/BO5
-   series tracking. *(Weeks 2–3)*
+   series tracking. *(Week 2 — live: standard 20-step LoL order, enemy
+   simulation, 30s phase timer with auto-pick, 1-step undo)*
 2. **Fearless Draft mode** — champions picked in earlier games of a series are
    locked out of later games, with the champion pool visibly shrinking in
-   Game 3 / Game 5. *(Weeks 2–3)*
+   Game 3 / Game 5. *(Week 2 — live: per-game lock tracker, pool counter,
+   Next Game flow)*
 3. **Opponent tendency panel** — pick/ban rates per champion, first-pick
-   tendencies, role pools, derived from pro-match data. *(Week 1 — live)*
+   tendencies, role pools, derived from pro-match data. *(Week 1 — live,
+   compact sidebar in Week 2)*
 4. **Live win-rate impact** — predicted win % that updates with every
-   pick/ban. *(Week 4)*
+   pick/ban. *(Week 2 — temporary power-score model; real model in Week 4)*
 5. **"How to Win" insights** — data-backed counter-strategy suggestions
    (e.g. "Opponent picks Sejuani 70% in Game 1 — ban her and their Fearless
-   Game 2 win-rate drops 15%"). *(Week 4)*
+   Game 2 win-rate drops 15%"). *(Week 2 — basic data-driven version; full
+   version in Week 4)*
 
 ## Stack (locked, Week 1)
 
