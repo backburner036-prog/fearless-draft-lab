@@ -2,8 +2,12 @@
  * Week 1: read-only tables from the extracted aggregate JSON.
  * Weeks 2-4: this panel becomes the live sidebar next to the draft board. */
 
-function pct(x) {
+function pct0(x) {
   return `${(x * 100).toFixed(0)}%`
+}
+
+function pct1(x) {
+  return `${(x * 100).toFixed(1)}%`
 }
 
 function ChampTable({ rows, limit = 10, showWins = true, usedSet }) {
@@ -27,10 +31,10 @@ function ChampTable({ rows, limit = 10, showWins = true, usedSet }) {
               {usedSet?.has(r.champion) ? ' — used' : ''}
             </td>
             <td>{r.picks}</td>
-            <td>{pct(r.pick_rate)}</td>
+            <td>{pct0(r.pick_rate)}</td>
             {showWins ? (
               <td className={r.win_rate >= 0.55 ? 'wr-high' : r.win_rate <= 0.45 ? 'wr-low' : ''}>
-                {pct(r.win_rate)}
+                {pct1(r.win_rate)}
                 {r.low_sample ? ' *' : ''}
               </td>
             ) : null}
@@ -49,7 +53,7 @@ function TendencyPanel({ champions, cloud9, compact, opponent, usedSet }) {
         <h3>Opponent tendencies — {opponent.team}</h3>
         <p className="panel-sub">
           {opponent.games} games · {opponent.wins}W–{opponent.games - opponent.wins}L · win rate{' '}
-          {pct(opponent.win_rate)}
+          {pct1(opponent.win_rate)}
         </p>
         <h4>Top picks</h4>
         <ChampTable rows={opponent.top_picks} limit={5} usedSet={usedSet} />
@@ -80,7 +84,7 @@ function TendencyPanel({ champions, cloud9, compact, opponent, usedSet }) {
           <p className="panel-sub">
             {cloud9.games} games · {cloud9.wins}W–
             {cloud9.games - cloud9.wins}L · win rate{' '}
-            {pct(cloud9.win_rate)}
+            {pct1(cloud9.win_rate)}
           </p>
           <ChampTable rows={cloud9.champion_pool} limit={15} />
         </div>
@@ -94,14 +98,14 @@ function TendencyPanel({ champions, cloud9, compact, opponent, usedSet }) {
               <div className="player-head">
                 <strong>{p.player}</strong>
                 <span>
-                  {p.games}G · {p.wins}W · {pct(p.win_rate)} ·{' '}
+                  {p.games}G · {p.wins}W · {pct1(p.win_rate)} ·{' '}
                   {p.champions_played} champs
                 </span>
               </div>
               <div className="player-pool">
                 {p.pool.slice(0, 5).map((c) => (
                   <span key={c.champion} className="pool-chip">
-                    {c.champion} ({c.picks}, {pct(c.win_rate)})
+                    {c.champion} ({c.picks}, {pct1(c.win_rate)})
                   </span>
                 ))}
               </div>
@@ -127,7 +131,7 @@ function TendencyPanel({ champions, cloud9, compact, opponent, usedSet }) {
               <tr key={o.team}>
                 <td className="champ-name">{o.team}</td>
                 <td>{o.games_vs_c9}</td>
-                <td>{pct(o.c9_win_rate_vs)}</td>
+                <td>{pct1(o.c9_win_rate_vs)}</td>
                 <td>
                   {o.their_top_picks_vs_c9
                     .map((c) => `${c.champion} (${c.picks})`)
