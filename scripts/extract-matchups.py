@@ -77,21 +77,32 @@ def main():
     wins = Counter()   # (champA, champB) -> games A won (A = blue side champ)
     total = Counter()  # (champA, champB) -> games
     used_games = 0
+    # Games that contributed >= 1 pair. A game with a role collision
+    # (two players mode-ing the same role) still contributes the pairs
+    # of its complete roles, so it counts here even though it is not
+    # "complete" (all 5 roles). games_used used to count only complete
+    # games (1,726) while pairs came from 1,739 games — misleading
+    # (QC 367ea53 Minor-1).
+    contributing_games = 0
     for g in games:
         s = slots.get(g["game_id"], {})
         blue_id = g["team1_id"] if g["team1_side"] == "blue" else g["team2_id"]
         blue_won = g["winner_team_id"] == blue_id
         complete = True
+        contributed = False
         for role in ("Top", "Jungle", "Mid", "ADC", "Support"):
             a, b = s.get(("blue", role)), s.get(("red", role))
             if not a or not b:
                 complete = False
                 break
             total[(a, b)] += 1
+            contributed = True
             if blue_won:
                 wins[(a, b)] += 1
         if complete:
             used_games += 1
+        if contributed:
+            contributing_games += 1
 
     pairs = {}
     for (a, b), n in total.items():
@@ -107,15 +118,20 @@ def main():
                    "rosters.csv). One observation per role slot per game: the "
                    "blue-side champion vs the red-side champion in the same "
                    "role. Only pairs with >= 8 games are kept. Raw GRID data "
-                   "is NOT in this repository."),
-        "games_used": used_games,
+                   "is NOT in this repository. games_used counts every game "
+                   "that contributed >= 1 pair; games_complete_5_roles counts "
+                   "only games with all 5 roles complete."),
+        "games_used": contributing_games,
+        "games_complete_5_roles": used_games,
+        "games_partial": contributing_games - used_games,
         "min_games": MIN_GAMES,
         "pairs": pairs,
     }
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
     print(f"wrote {out_path} ({os.path.getsize(out_path)} bytes, "
-          f"{len(pairs)} pairs from {used_games} games)")
+          f"{len(pairs)} pairs from {contributing_games} games "
+          f"({used_games} complete, {contributing_games - used_games} partial)")
 
 
 if __name__ == "__main__":
