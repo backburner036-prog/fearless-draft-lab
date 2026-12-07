@@ -28,8 +28,8 @@ LoL Macro Scouting & Draft Management System).
    on Cloud9 Kia games, scripts/backtest-winrate.mjs)*
 5. **"How to Win" insights** — data-backed counter-strategy suggestions
    (e.g. "Opponent picks Sejuani 70% in Game 1 — ban her and their Fearless
-   Game 2 win-rate drops 15%"). *(Week 2 — basic data-driven version; full
-   version in Week 4)*
+   Game 2 win-rate drops 15%"). *(Week 4 — full data-driven generator:
+   first-pick tendency, role matchup, Fearless lock effect, model edge)*
 
 ## Stack (locked, Week 1)
 

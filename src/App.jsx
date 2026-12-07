@@ -7,6 +7,7 @@ import championsRaw from './data/champions.json'
 import byGameNumber from './data/champions-by-game-number.json'
 import cloud9 from './data/cloud9-kia.json'
 import draftOrder from './data/draft-order.json'
+import matchups from './data/matchups.json'
 import meta from './data/meta.json'
 import topTeams from './data/top-teams.json'
 import { roleOf } from './data/champion-roles.js'
@@ -326,6 +327,7 @@ export default function App() {
 
   const insights = useMemo(() => {
     if (screen !== 'summary') return []
+    const enemySide = config.side === 'blue' ? 'red' : 'blue'
     return buildInsights({
       opponent,
       gameNumber,
@@ -333,8 +335,18 @@ export default function App() {
       sampleSize: meta.games_by_game_number[String(gameNumber)] ?? 0,
       used: usedNames,
       userPicks: draft.picks[config.side],
+      enemyPicks: draft.picks[enemySide],
+      firstPicks: opponent.draft?.first_picks ?? null,
+      matchups: matchups.pairs,
+      lockedSet,
+      lockedCount: config.fearless ? lockedSet.size : 0,
+      poolTotal: POOL_TOTAL,
+      bestAvailable: recommendChampion(available, gameStatsByChamp),
+      blueWinPct: draft.blueWinPct,
+      gameStatsByChamp,
+      userSide: config.side,
     })
-  }, [screen, opponent, gameNumber, usedNames, draft, config.side])
+  }, [screen, opponent, gameNumber, usedNames, draft, config.side, config.fearless, available, gameStatsByChamp, lockedSet])
 
   const exportText = useCallback(
     (full) => {
@@ -346,7 +358,7 @@ export default function App() {
         `Blue bans: ${draft.bans.blue.map((c) => c.champion).join(', ')}`,
         `Red bans: ${draft.bans.red.map((c) => c.champion).join(', ')}`,
         'How to win:',
-        ...insights.map((i) => ` - ${i}`),
+        ...insights.map((i) => ` - [${i.kind}] ${i.text}`),
       ]
       if (full) {
         lines.push('', `Series score: Blue ${seriesScore.blue}–${seriesScore.red} Red`)

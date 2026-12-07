@@ -255,44 +255,168 @@ export function formatTimer(secs) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
 }
 
-/* ---- "How to Win" insights (data-driven, wireframe §5.4) ---- */
-// opponent: { team, top_picks: [{champion, picks, pick_rate, win_rate}] }
-// gameNumberData: top champions for the current game number, with sample size.
-// used: Set of champion names already picked/banned in this game.
-export function buildInsights({ opponent, gameNumber, gameNumberData, sampleSize, used, userPicks }) {
+/* ---- "How to Win" insights (Week 4: data-driven generator) ----
+ * Every insight below is COMPUTED from the draft and the dataset — no
+ * static text. Returns [{ kind, text }], up to 4, most relevant first.
+ * Kinds (each backed by a different data source):
+ *  - first-pick: opponent's first-pick tendency (draft-order.json —
+ *    per-game draftActions). Falls back to the top-pick ban suggestion
+ *    when the opponent has no draft-order data.
+ *  - matchup: role-matched champion-vs-champion record (matchups.json,
+ *    pairs with >= 8 games). The most extreme same-role matchup in this
+ *    draft, from the user's side.
+ *  - fearless: what the Fearless lock already took off the opponent's
+ *    board (their top pick / first pick, now locked), or the best
+ *    champion still available after the pool shrank.
+ *  - model: win-rate decomposition from the Week 4 model — each side's
+ *    mean champion edge and the final meter vs the 52.85% side baseline.
+ *  - tendency: opponent's highest-win-rate champion still on the board.
+ *  - meta / sample: Game-N meta leader + thin-data warning (supporting).
+ * Inputs: opponent { team, top_picks }, firstPicks (opponent's
+ * draft-order rows), gameNumberData (top champions for this game number),
+ * sampleSize, used (picked/banned this game), userPicks / enemyPicks
+ * (champion objects with role + win_rate/picks/wins), matchups (pairs
+ * object from matchups.json), lockedSet (Fearless-locked champions),
+ * lockedCount, poolTotal, bestAvailable (highest-edge champion still available),
+ * blueWinPct, gameStatsByChamp, userSide.
+ */
+export function buildInsights({
+  opponent,
+  gameNumber,
+  gameNumberData,
+  sampleSize,
+  used,
+  userPicks,
+  enemyPicks,
+  firstPicks,
+  matchups,
+  lockedSet,
+  lockedCount,
+  poolTotal,
+  bestAvailable,
+  blueWinPct,
+  gameStatsByChamp,
+  userSide,
+}) {
   const insights = []
+  const push = (kind, text) => insights.push({ kind, text })
   const top = opponent?.top_picks ?? []
-  const firstAvailable = top.find((c) => !used.has(c.champion))
-  if (firstAvailable) {
-    insights.push(
-      `Ban ${firstAvailable.champion} — ${opponent.team} picks it in ${formatPct(firstAvailable.pick_rate, 0)} of their games (${firstAvailable.picks} picks), and it is still on the board.`,
+
+  // 1. First pick — the opponent's most first-picked champion still open.
+  const fp = (firstPicks ?? []).find((c) => !used.has(c.champion))
+  if (fp) {
+    push(
+      'first-pick',
+      `Ban ${fp.champion} — ${opponent.team} first-picks it in ${formatPct(fp.pick_rate, 0)} of their games (${fp.picks} first picks, ${formatPct(fp.win_rate)} win rate on it${fp.low_sample ? ' — small sample' : ''}), and it is still on the board.`,
+    )
+  } else {
+    const firstAvailable = top.find((c) => !used.has(c.champion))
+    if (firstAvailable) {
+      push(
+        'first-pick',
+        `Ban ${firstAvailable.champion} — ${opponent.team} picks it in ${formatPct(firstAvailable.pick_rate, 0)} of their games (${firstAvailable.picks} picks), and it is still on the board.`,
+      )
+    }
+  }
+
+  // 2. Matchup — most extreme same-role head-to-head in this draft.
+  const pairs = matchups ?? {}
+  const enemyByRole = new Map((enemyPicks ?? []).map((c) => [c.role, c]))
+  let bestMatchup = null
+  for (const u of userPicks ?? []) {
+    const e = enemyByRole.get(u.role)
+    if (!e) continue
+    const key = userSide === 'blue' ? `${u.champion}|${e.champion}` : `${e.champion}|${u.champion}`
+    const row = pairs[key]
+    if (!row || row.games < 8) continue
+    const userWr = userSide === 'blue' ? row.blue_win_rate : 1 - row.blue_win_rate
+    const edge = Math.abs(userWr - 0.5)
+    if (!bestMatchup || edge > bestMatchup.edge) {
+      bestMatchup = { user: u, enemy: e, userWr, games: row.games, edge }
+    }
+  }
+  if (bestMatchup) {
+    const { user, enemy, userWr, games } = bestMatchup
+    push(
+      'matchup',
+      userWr >= 0.5
+        ? `Matchup edge — your ${user.champion} vs their ${enemy.champion} (${user.role}): ${user.champion} has won ${formatPct(userWr)} across ${games} games. Press this lane.`
+        : `Matchup warning — your ${user.champion} vs their ${enemy.champion} (${user.role}): ${user.champion} has won only ${formatPct(userWr)} across ${games} games. Play safe and look for help elsewhere.`,
     )
   }
-  const g1 = (gameNumberData ?? []).find((c) => !used.has(c.champion))
-  if (g1 && gameNumberData.length > 0) {
-    insights.push(
-      `Game ${gameNumber} meta: ${g1.champion} is the most-picked champion in Game ${gameNumber} (${formatPct(g1.pick_rate, 0)} pick rate, n = ${sampleSize} games).`,
+
+  // 3. Fearless — what the lock already denied the opponent, or the best
+  // champion left after the pool shrank.
+  const lockedTop = top.find((c) => lockedSet?.has(c.champion))
+  const lockedFirst = (firstPicks ?? []).find((c) => lockedSet?.has(c.champion))
+  const lockedStar = lockedFirst ?? lockedTop
+  if (lockedStar && gameNumber > 1) {
+    const stillOpen = top.find((c) => !used.has(c.champion) && !lockedSet?.has(c.champion))
+    push(
+      'fearless',
+      `Fearless already denied ${opponent.team} their ${lockedStar.champion} (${formatPct(lockedStar.pick_rate, 0)} pick rate) — it was picked in an earlier game and is locked now.` +
+        (stillOpen
+          ? ` Their best remaining pick is ${stillOpen.champion} (${formatPct(stillOpen.pick_rate, 0)} pick rate).`
+          : ''),
+    )
+  } else if (lockedCount > 0 && bestAvailable) {
+    push(
+      'fearless',
+      `Fearless pool is down to ${poolTotal - lockedCount} champions (${lockedCount} locked from earlier games). Best champion still on the board: ${bestAvailable.champion} (${formatPct(bestAvailable.win_rate)} win rate across ${bestAvailable.picks} games).`,
     )
   }
+
+  // 4. Model — mean champion edge per side, from the Week 4 model.
+  const meanQ = (picks) => {
+    if (!picks || picks.length === 0) return 0
+    return picks.reduce((s, c) => s + championEdge(c, gameStatsByChamp?.[c.champion]), 0) / picks.length
+  }
+  const userMean = meanQ(userPicks)
+  const enemyMean = meanQ(enemyPicks)
+  const topUser = [...(userPicks ?? [])].sort(
+    (a, b) =>
+      championEdge(b, gameStatsByChamp?.[b.champion]) -
+      championEdge(a, gameStatsByChamp?.[a.champion]),
+  )[0]
+  const topEnemy = [...(enemyPicks ?? [])].sort(
+    (a, b) =>
+      championEdge(b, gameStatsByChamp?.[b.champion]) -
+      championEdge(a, gameStatsByChamp?.[a.champion]),
+  )[0]
+  if (topUser && topEnemy) {
+    const userSidePct = userSide === 'blue' ? blueWinPct : 100 - blueWinPct
+    push(
+      'model',
+      `Draft edge — your picks average ${(userMean * 100).toFixed(1)}pp vs their ${(enemyMean * 100).toFixed(1)}pp (${topUser.champion} is your strongest pick, ${topEnemy.champion} is theirs). Meter: your side ${userSidePct.toFixed(1)}% (side baseline 52.85% for Blue).`,
+    )
+  }
+
+  // 5. Tendency — opponent's highest-win-rate champion still on the board.
   const strong = top
     .filter((c) => !used.has(c.champion) && c.win_rate >= 0.6 && c.picks >= 10)
     .sort((a, b) => b.win_rate - a.win_rate)[0]
   if (strong) {
-    insights.push(
+    push(
+      'tendency',
       `Watch ${strong.champion} — ${opponent.team} wins ${formatPct(strong.win_rate)} on it (${strong.picks} games). Deny it early if your comp cannot answer it.`,
     )
   }
-  const bestUser = [...(userPicks ?? [])]
-    .sort((a, b) => b.win_rate - a.win_rate)[0]
-  if (bestUser) {
-    insights.push(
-      `Your ${bestUser.champion} pick is strong — ${formatPct(bestUser.win_rate)} win rate across ${bestUser.picks} games in the dataset. Play around its power spike.`,
+
+  // 6. Meta — most-picked champion in this game number.
+  const g1 = (gameNumberData ?? []).find((c) => !used.has(c.champion))
+  if (g1 && gameNumberData.length > 0) {
+    push(
+      'meta',
+      `Game ${gameNumber} meta: ${g1.champion} is the most-picked champion in Game ${gameNumber} (${formatPct(g1.pick_rate, 0)} pick rate, n = ${sampleSize} games).`,
     )
   }
+
+  // 7. Thin data — late-series samples are small.
   if (sampleSize <= 30) {
-    insights.push(
+    push(
+      'sample',
       `Thin data warning: only ${sampleSize} Game ${gameNumber} games in the dataset — late-series tendencies are noisy, trust the draft over the numbers.`,
     )
   }
-  return insights.slice(0, 3)
+  return insights.slice(0, 4)
 }

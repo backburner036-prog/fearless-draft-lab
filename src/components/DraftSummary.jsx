@@ -6,6 +6,16 @@ import { useState } from 'react'
 import { PICK_ROLES, duplicateRoles } from '../engine/draft.js'
 import { monogram } from '../utils/champions.js'
 
+const KIND_LABELS = {
+  'first-pick': 'First pick',
+  matchup: 'Matchup',
+  fearless: 'Fearless',
+  model: 'Model',
+  tendency: 'Tendency',
+  meta: 'Meta',
+  sample: 'Sample',
+}
+
 function CompList({ side, picks }) {
   const dups = duplicateRoles(picks)
   const dupRoles = new Set(dups.map((d) => d.role))
@@ -95,8 +105,11 @@ export default function DraftSummary({
         {insights.length === 0 ? (
           <p className="tracker-note">No insights available for this draft.</p>
         ) : (
-          insights.map((text, i) => (
-            <p key={i} className="insight-card">💡 {text}</p>
+          insights.map((insight, i) => (
+            <p key={i} className="insight-card">
+              <span className="insight-kind">{KIND_LABELS[insight.kind] ?? insight.kind}</span>
+              {' '}💡 {insight.text}
+            </p>
           ))
         )}
       </div>
