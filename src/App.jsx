@@ -14,6 +14,7 @@ import { roleOf } from './data/champion-roles.js'
 import {
   DRAFT_ORDER,
   PHASE_LENGTH,
+  SIDE_BLUE_BASE,
   buildInsights,
   computeWinRate,
   enemyChoice,
@@ -62,7 +63,10 @@ const EMPTY_DRAFT = () => ({
   picks: { blue: [], red: [] },
   bans: { blue: [], red: [] },
   log: [],
-  blueWinPct: 50,
+  // Empty draft starts at the model baseline: Blue wins 52.85% of games
+  // with no picks (SIDE_BLUE_BASE), NOT 50/50 — the old 50 was a leftover
+  // of the Week 2 placeholder model.
+  blueWinPct: SIDE_BLUE_BASE,
   lastDelta: 0,
   autoSteps: [],
 })

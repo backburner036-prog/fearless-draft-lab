@@ -1,6 +1,6 @@
 /* WinRateMeter — wireframe §5.3. Blue vs Red bar (width ∝ win%), big numbers
  * at both ends, delta in the middle, log of the last 3 changes. */
-import { formatDelta } from '../engine/draft.js'
+import { SIDE_BLUE_BASE, formatDelta } from '../engine/draft.js'
 
 export default function WinRateMeter({ blueWinPct, deltaLog, lastDelta }) {
   const redWinPct = 100 - blueWinPct
@@ -24,7 +24,9 @@ export default function WinRateMeter({ blueWinPct, deltaLog, lastDelta }) {
       </div>
       <ul className="wr-log" aria-label="Last win-rate changes">
         {deltaLog.length === 0 ? (
-          <li className="wr-log-empty">No picks yet — win rate starts 50.0% / 50.0%.</li>
+          <li className="wr-log-empty">
+            No picks yet — win rate starts at the Blue side baseline, {SIDE_BLUE_BASE.toFixed(1)}% / {(100 - SIDE_BLUE_BASE).toFixed(1)}%.
+          </li>
         ) : (
           deltaLog.map((entry, i) => <li key={`${entry}-${i}`}>{entry}</li>)
         )}
