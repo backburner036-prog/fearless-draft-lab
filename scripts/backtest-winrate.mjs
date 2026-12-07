@@ -291,7 +291,7 @@ function main() {
     generated_at_utc: new Date().toISOString(),
     c9_games: c9Games.length,
     c9_wins: c9Wins,
-    predictable_games: 141,
+    predictable_games: chosenPreds.length,
     dropped_game: '3ceca217-95a8-4a97-b045-a137440a5de7 (Team Liquid vs Cloud9 Kia, Game 3: blue side has 6 roster rows — Yuuji with a blank champion name, a data quirk — so the game has no clean 5v5 pick set)',
     baselines: {
       always_c9: c9Wins / c9Games.length,
