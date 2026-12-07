@@ -315,9 +315,13 @@ export function buildInsights({
   } else {
     const firstAvailable = top.find((c) => !used.has(c.champion) && !lockedSet?.has(c.champion))
     if (firstAvailable) {
+      // Fallback when the opponent has no first-pick data: kind is
+      // 'tendency', not 'first-pick' — the suggestion is about a general
+      // top pick, and labelling it FIRST PICK would be misleading
+      // (QC 6cdb578 Minor-1).
       push(
-        'first-pick',
-        `Ban ${firstAvailable.champion} — ${opponent.team} picks it in ${formatPct(firstAvailable.pick_rate, 0)} of their games (${firstAvailable.picks} picks), and it is still on the board.`,
+        'tendency',
+        `Ban ${firstAvailable.champion} — ${opponent.team} picks it in ${formatPct(firstAvailable.pick_rate, 0)} of their games (${firstAvailable.picks} picks; top pick — no first-pick data for this team), and it is still on the board.`,
       )
     }
   }
