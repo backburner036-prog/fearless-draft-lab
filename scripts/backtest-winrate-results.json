@@ -1,0 +1,190 @@
+{
+ "generated_at_utc": "2026-12-07T04:15:28.801Z",
+ "c9_games": 142,
+ "c9_wins": 90,
+ "predictable_games": 141,
+ "dropped_game": "3ceca217-95a8-4a97-b045-a137440a5de7 (Team Liquid vs Cloud9 Kia, Game 3: blue side has 6 roster rows — Yuuji with a blank champion name, a data quirk — so the game has no clean 5v5 pick set)",
+ "baselines": {
+  "always_c9": 0.6338028169014085,
+  "always_blue": 0.5284646348476135,
+  "coin_flip": 0.5
+ },
+ "in_sample_by_weight": {
+  "0": {
+   "accuracy": 0.5886524822695035,
+   "correct": 83,
+   "n": 141,
+   "brier": 0.2457590585106388
+  },
+  "25": {
+   "accuracy": 0.5957446808510638,
+   "correct": 84,
+   "n": 141,
+   "brier": 0.24223258793342772
+  },
+  "50": {
+   "accuracy": 0.6382978723404256,
+   "correct": 90,
+   "n": 141,
+   "brier": 0.23886691829488896
+  },
+  "75": {
+   "accuracy": 0.6382978723404256,
+   "correct": 90,
+   "n": 141,
+   "brier": 0.2356620495950217
+  },
+  "100": {
+   "accuracy": 0.6382978723404256,
+   "correct": 90,
+   "n": 141,
+   "brier": 0.2326179818338262
+  },
+  "125": {
+   "accuracy": 0.6666666666666666,
+   "correct": 94,
+   "n": 141,
+   "brier": 0.2297347150113025
+  },
+  "150": {
+   "accuracy": 0.6666666666666666,
+   "correct": 94,
+   "n": 141,
+   "brier": 0.22701224912745038
+  },
+  "200": {
+   "accuracy": 0.6808510638297872,
+   "correct": 96,
+   "n": 141,
+   "brier": 0.22204972017576138
+  },
+  "300": {
+   "accuracy": 0.7021276595744681,
+   "correct": 99,
+   "n": 141,
+   "brier": 0.21405427353644368
+  }
+ },
+ "best_weight_in_sample": 300,
+ "chosen_weight": 50,
+ "in_sample_at_chosen_weight": {
+  "n": 141,
+  "correct": 90,
+  "accuracy": 0.6382978723404256,
+  "brier": 0.23886691829488896
+ },
+ "in_sample_by_game_number": {
+  "1": {
+   "n": 53,
+   "correct": 36,
+   "accuracy": 0.6792452830188679,
+   "brier": 0.2377502675758993
+  },
+  "2": {
+   "n": 45,
+   "correct": 27,
+   "accuracy": 0.6,
+   "brier": 0.23900749221877418
+  },
+  "3": {
+   "n": 27,
+   "correct": 15,
+   "accuracy": 0.5555555555555556,
+   "brier": 0.24334718330578894
+  },
+  "4": {
+   "n": 10,
+   "correct": 8,
+   "accuracy": 0.8,
+   "brier": 0.23052531269990548
+  },
+  "5": {
+   "n": 6,
+   "correct": 4,
+   "accuracy": 0.6666666666666666,
+   "brier": 0.24141784532608032
+  }
+ },
+ "in_sample_game1_vs_fearless": {
+  "game1": {
+   "n": 53,
+   "correct": 36,
+   "accuracy": 0.6792452830188679,
+   "brier": 0.2377502675758993
+  },
+  "game2plus": {
+   "n": 88,
+   "correct": 54,
+   "accuracy": 0.6136363636363636,
+   "brier": 0.23953944656882598
+  }
+ },
+ "out_of_sample": {
+  "cutoff": "2026-02-15T21:09:40.276Z",
+  "train_games": 1386,
+  "test_games": 71,
+  "by_weight": {
+   "0": {
+    "accuracy": 0.6338028169014085,
+    "correct": 45,
+    "n": 71,
+    "brier": 0.2431854894366198
+   },
+   "25": {
+    "accuracy": 0.647887323943662,
+    "correct": 46,
+    "n": 71,
+    "brier": 0.24220190884429707
+   },
+   "50": {
+    "accuracy": 0.6619718309859155,
+    "correct": 47,
+    "n": 71,
+    "brier": 0.24133358028059032
+   },
+   "75": {
+    "accuracy": 0.6338028169014085,
+    "correct": 45,
+    "n": 71,
+    "brier": 0.24058050374549958
+   },
+   "100": {
+    "accuracy": 0.6056338028169014,
+    "correct": 43,
+    "n": 71,
+    "brier": 0.23994267923902488
+   },
+   "125": {
+    "accuracy": 0.6056338028169014,
+    "correct": 43,
+    "n": 71,
+    "brier": 0.23942010676116623
+   },
+   "150": {
+    "accuracy": 0.6197183098591549,
+    "correct": 44,
+    "n": 71,
+    "brier": 0.23901278631192358
+   },
+   "200": {
+    "accuracy": 0.5915492957746479,
+    "correct": 42,
+    "n": 71,
+    "brier": 0.23854390149928617
+   },
+   "300": {
+    "accuracy": 0.5492957746478874,
+    "correct": 39,
+    "n": 71,
+    "brier": 0.23898915621740327
+   }
+  },
+  "overall_only_at_chosen_weight": {
+   "n": 71,
+   "correct": 45,
+   "accuracy": 0.6338028169014085,
+   "brier": 0.24268550291476487
+  },
+  "baseline_always_c9": 0.5915492957746479
+ }
+}

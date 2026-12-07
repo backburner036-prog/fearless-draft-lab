@@ -23,7 +23,9 @@ LoL Macro Scouting & Draft Management System).
    tendencies, role pools, derived from pro-match data. *(Week 1 — live,
    compact sidebar in Week 2)*
 4. **Live win-rate impact** — predicted win % that updates with every
-   pick/ban. *(Week 2 — temporary power-score model; real model in Week 4)*
+   pick/ban. *(Week 4 — data-grounded model: shrunk champion win rates,
+   game-number aware, Blue baseline 52.85%; backtested 66.2% out-of-sample
+   on Cloud9 Kia games, scripts/backtest-winrate.mjs)*
 5. **"How to Win" insights** — data-backed counter-strategy suggestions
    (e.g. "Opponent picks Sejuani 70% in Game 1 — ban her and their Fearless
    Game 2 win-rate drops 15%"). *(Week 2 — basic data-driven version; full

@@ -125,6 +125,16 @@ export default function App() {
         : null
   const currentRecorded = games.some((g) => g.number === gameNumber)
 
+  // Per-champion { picks, wins } rows for the current game number, for the
+  // Week 4 win-rate model (game-number-aware champion edges; Fearless
+  // pool-shrink is measured in these stats, see src/engine/draft.js).
+  const gameStatsByChamp = useMemo(() => {
+    const m = {}
+    for (const c of byGameNumber[String(gameNumber)] ?? []) m[c.champion] = c
+    return m
+  }, [gameNumber])
+  const winRateOpts = useMemo(() => ({ gameStatsByChamp }), [gameStatsByChamp])
+
   const step = DRAFT_ORDER[draft.stepIndex] ?? null
   const isUserTurn = step ? step.side === config.side : false
   const isEnemyTurn = step ? step.side !== config.side : false
@@ -189,6 +199,7 @@ export default function App() {
       const impact = winRateImpact(
         { kind: cur.kind, side: cur.side, champion },
         { picks: prev.picks, bans: prev.bans },
+        winRateOpts,
       )
       const picks = {
         blue: [...prev.picks.blue],
@@ -203,7 +214,7 @@ export default function App() {
         picks,
         bans,
         log: [impact.label + (auto ? ' (AUTO)' : ''), ...prev.log].slice(0, 3),
-        blueWinPct: computeWinRate(picks, bans),
+        blueWinPct: computeWinRate(picks, bans, winRateOpts),
         lastDelta: impact.delta,
         autoSteps: auto ? [...prev.autoSteps, prev.stepIndex] : prev.autoSteps,
       }
@@ -212,7 +223,7 @@ export default function App() {
       setSelected(null)
       setCanUndo(true)
     },
-    [usedNames, lockedSet],
+    [usedNames, lockedSet, winRateOpts],
   )
   applyActionRef.current = applyAction
 
@@ -230,7 +241,7 @@ export default function App() {
     if (screen !== 'draft' || !isEnemyTurn || !step) return
     setEnemyPicking(true)
     enemyTimeoutRef.current = setTimeout(() => {
-      const champ = enemyChoice(step, availableRef.current, opponent.top_picks)
+      const champ = enemyChoice(step, availableRef.current, opponent.top_picks, gameStatsByChamp)
       if (champ) applyActionRef.current(champ)
       setEnemyPicking(false)
     }, 1200)
@@ -238,15 +249,15 @@ export default function App() {
       clearTimeout(enemyTimeoutRef.current)
       setEnemyPicking(false)
     }
-  }, [screen, isEnemyTurn, step, draft.stepIndex, opponent])
+  }, [screen, isEnemyTurn, step, draft.stepIndex, opponent, gameStatsByChamp])
 
   const simulateEnemyNow = useCallback(() => {
     if (!isEnemyTurn || !step) return
     clearTimeout(enemyTimeoutRef.current)
-    const champ = enemyChoice(step, availableRef.current, opponent.top_picks)
+    const champ = enemyChoice(step, availableRef.current, opponent.top_picks, gameStatsByChamp)
     if (champ) applyActionRef.current(champ)
     setEnemyPicking(false)
-  }, [isEnemyTurn, step, opponent])
+  }, [isEnemyTurn, step, opponent, gameStatsByChamp])
 
   /* ---- phase timer: 30s on the user's turn, auto-pick on expiry ---- */
   useEffect(() => {
@@ -261,9 +272,9 @@ export default function App() {
 
   useEffect(() => {
     if (screen !== 'draft' || !isUserTurn || timerSecs !== 0) return
-    const champ = recommendChampion(availableRef.current)
+    const champ = recommendChampion(availableRef.current, gameStatsByChamp)
     if (champ) applyActionRef.current(champ, { auto: true })
-  }, [timerSecs, screen, isUserTurn])
+  }, [timerSecs, screen, isUserTurn, gameStatsByChamp])
 
   /* ---- flow ---- */
   const startGame = useCallback((n) => {
@@ -386,7 +397,7 @@ export default function App() {
             Hackathon 2026, Category 2.
           </p>
         </div>
-        <span className="badge">Week 2 — draft engine + Fearless</span>
+        <span className="badge">Week 4 — data-grounded win-rate model</span>
       </header>
 
       {screen !== 'setup' && (
@@ -493,8 +504,10 @@ export default function App() {
         <p>
           Tendency data: aggregate statistics derived from the official GRID
           starter meta CSVs for this hackathon (1,739 games, 156 champions).
-          Raw GRID data is NOT in this repository. Win-rate impact uses a
-          temporary power-score model — the real model lands in Week 4.
+          Raw GRID data is NOT in this repository. Win-rate impact uses the
+          Week 4 data-grounded model (shrunk champion win rates, game-number
+          aware, Blue baseline 52.85%): backtested 66.2% out-of-sample on
+          Cloud9 Kia games (see scripts/backtest-winrate.mjs).
         </p>
         <p>
           Built with React 19.3.1 + Vite 8.4.0 · Node ≥ 20 · Original

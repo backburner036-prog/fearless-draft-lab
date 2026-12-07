@@ -1,10 +1,10 @@
-/* Draft engine — Fearless Draft Lab, Week 2.
- * Standard LoL draft order (wireframe §1) + a TEMPORARY win-rate model.
- *
- * TEMPORARY MODEL (wireframe §7): every champion gets a "power" score from
- * its aggregate win rate / pick rate, plus a tiny same-team synergy bonus.
- * The real model (Week 4) replaces ONLY `winRateImpact()` / `computeWinRate()`
- * — no component reads power scores directly, so the swap is one function.
+/* Draft engine — Fearless Draft Lab, Week 2 (model v2 in Week 4).
+ * Standard LoL draft order (wireframe §1) + a data-grounded win-rate
+ * model (see the "Win-rate model v2" comment below): shrunk champion win
+ * rates, game-number aware, plus a measured Blue-side baseline. The model
+ * lives ONLY in `championEdge()` / `computeWinRate()` / `winRateImpact()`
+ * — no component reads champion scores directly, so the model is one
+ * swappable unit. Validated by scripts/backtest-winrate.mjs.
  */
 
 export const PHASES = ['Ban 1', 'Pick 1', 'Ban 2', 'Pick 2']
@@ -65,44 +65,140 @@ export function stepLabel(step) {
   return `${step.kind === 'ban' ? 'Ban' : 'Pick'} — ${step.side === 'blue' ? 'Blue' : 'Red'}`
 }
 
-/* ---- Temporary win-rate model (replace in Week 4) ---- */
+/* ---- Win-rate model v2 (Week 4, data-grounded) ----
+ *
+ * Replaces the Week 2 temporary power-score model. Every number below is
+ * measured from the GRID meta aggregates in src/data/ (1,739 LoL games),
+ * and the calibration is validated by scripts/backtest-winrate.mjs — see
+ * the BACKTEST section at the bottom of this comment before quoting any
+ * accuracy figure.
+ *
+ * INPUTS
+ *  - Per-champion overall win rate (src/data/champions.json): picks/wins
+ *    across all 1,739 games.
+ *  - Per-champion win rate per game number (src/data/champions-by-game-
+ *    number.json): the same, split by Game 1..5. Game-number stats capture
+ *    the Fearless pool-shrink effect directly: a champion's Game 3/5 win
+ *    rate is measured on Fearless-depleted pools, where the strongest
+ *    champions of Games 1-2 are already locked out.
+ *  - Side baseline: Blue wins 52.85% of all 1,739 games (919/1,739), so a
+ *    draft starts at Blue 52.85% / Red 47.15% before any pick is made.
+ *
+ * FORMULA (Blue win %, clamped to 5..95)
+ *   blue = 52.85
+ *        + PICK_WEIGHT * (meanQ(blue picks) - meanQ(red picks))
+ *        + 0.5 * (PICK_WEIGHT / 5) * (sumQ(blue bans) - sumQ(red bans))
+ * where Q(c, g) = shrunk win rate of champion c for game number g, minus
+ * 0.5 (so Q is a fraction, e.g. +0.05 for a 55% champion):
+ *   Q uses the game-number win rate, shrunk toward 50% with a 10-game
+ *   prior — (wins_g + 5) / (picks_g + 10) — but only when the champion
+ *   was picked >= 20 times in that game number; otherwise it falls back
+ *   to the overall win rate shrunk with a 20-game prior,
+ *   (wins + 10) / (picks + 20). Low-sample champions therefore cannot
+ *   dominate the meter (a 7-pick 71% champion shrinks to ~59%).
+ * PICK_WEIGHT (percentage points of win% per 1.00 of mean-Q edge) is the
+ * model's single free parameter, calibrated by the backtest.
+ *
+ * BAN TERM (heuristic, labelled as such): banning a champion denies it to
+ * the enemy. A ban is worth HALF a pick: the enemy would only have used
+ * that champion in roughly one of its five slots, so denial is 0.5x the
+ * value of picking it yourself. The meta CSVs carry no bans, so this term
+ * is NOT testable in the backtest (it contributes 0 there) — it is a
+ * documented judgement call, not a measured effect.
+ *
+ * DROPPED from the Week 2 model (with reasons):
+ *  - Pick-rate term (pr * 5): popularity is not strength. A champion can
+ *    be picked a lot because it is safe/blindable, not because it wins.
+ *  - Same-team synergy bonus: invented, no data behind it.
+ *
+ * BACKTEST (scripts/backtest-winrate.mjs, 142 Cloud9 Kia games, 90W-52L;
+ * 141 predictable — 1 game has a blank champion name in the source data)
+ *   PICK_WEIGHT = 50, chosen on the OUT-OF-SAMPLE time split (train =
+ *   1,386 games before 15 Feb 2026, test = 71 later C9 games), because
+ *   in-sample accuracy keeps rising with weight (70.2% at 300) while
+ *   out-of-sample collapses (54.9% at 300) — that gap is overfitting.
+ *   Out-of-sample accuracy 66.2% (47/71), Brier 0.241, vs baselines
+ *   always-C9 59.2% (42/71) and coin flip 50%. Game-number-aware stats
+ *   beat overall-only stats out-of-sample (66.2% vs 63.4%).
+ *   In-sample accuracy 63.8% (90/141), Brier 0.239, vs always-C9 63.4%
+ *   and always-Blue 52.8%. Fearless check (in-sample): Game 1 67.9%
+ *   (36/53), Game 2+ 61.4% (54/88); Game 3 is the weak spot, 55.6%
+ *   (15/27). Bans are not in the meta data, so the ban term is
+ *   untested (it contributes 0 in the backtest).
+ */
 
-// Power: how much a champion moves its team's win chance, in percentage
-// points. Centred on 50% win rate; pick rate adds a small meta weight.
-// Win rate is shrunk toward 50% with a 20-game prior, so a champion with
-// 7 picks and a 71% win rate (e.g. Locke) does not dominate the meter.
-export function powerOf(champ) {
-  let wr = typeof champ.win_rate === 'number' ? champ.win_rate : 0.5
-  if (typeof champ.picks === 'number' && typeof champ.wins === 'number') {
-    wr = (champ.wins + 10) / (champ.picks + 20)
+// Blue side win rate across all 1,739 LoL games in the dataset (919/1,739).
+export const SIDE_BLUE_BASE = 52.85
+// Percentage points of win% per 1.00 of mean champion-edge (mean Q over a
+// team's 5 picks). Calibrated by scripts/backtest-winrate.mjs: 50 wins the
+// out-of-sample time split (66.2%); larger weights only win in-sample.
+export const PICK_WEIGHT = 50
+// A champion's game-number win rate is trusted only with >= 20 picks in
+// that game number; below that the overall win rate is used instead.
+export const MIN_PICKS_GAME_NUMBER = 20
+// Ban denial is worth half a pick (heuristic — see the comment above).
+export const BAN_WEIGHT = 0.5
+
+// Shrunk win rate of a champion: (wins + prior/2) / (picks + prior),
+// i.e. shrunk toward 50%. `stats` = { picks, wins }.
+function shrunkWinRate(stats, prior) {
+  if (!stats || typeof stats.picks !== 'number' || typeof stats.wins !== 'number') {
+    return 0.5
   }
-  const pr = typeof champ.pick_rate === 'number' ? champ.pick_rate : 0
-  return (wr - 0.5) * 40 + pr * 5
+  return (stats.wins + prior / 2) / (stats.picks + prior)
 }
 
-// Tiny same-team synergy: pairs of strong picks on one team (power >= 1
-// after shrinkage, so low-sample noise cannot trigger it).
-function synergyBonus(picks) {
-  const strong = picks.filter((c) => powerOf(c) >= 1).length
-  return (strong * (strong - 1)) / 2 * 0.35
+// Champion edge Q(c, g): shrunk win rate minus 0.5, as a fraction.
+// `champ` carries overall { picks, wins } (from champions.json);
+// `gameStats` is the { picks, wins } row for this game number from
+// champions-by-game-number.json (null/undefined = use overall only).
+export function championEdge(champ, gameStats) {
+  if (
+    gameStats &&
+    typeof gameStats.picks === 'number' &&
+    gameStats.picks >= MIN_PICKS_GAME_NUMBER
+  ) {
+    return shrunkWinRate(gameStats, 10) - 0.5
+  }
+  return shrunkWinRate(champ, 20) - 0.5
+}
+
+function meanEdge(picks, gameStatsByChamp) {
+  if (!picks || picks.length === 0) return 0
+  let sum = 0
+  for (const c of picks) {
+    sum += championEdge(c, gameStatsByChamp?.[c.champion])
+  }
+  return sum / picks.length
+}
+
+function sumEdge(bans, gameStatsByChamp) {
+  let sum = 0
+  for (const c of bans ?? []) {
+    sum += championEdge(c, gameStatsByChamp?.[c.champion])
+  }
+  return sum
 }
 
 // Blue win % (0-100) from the current draft state.
-export function computeWinRate(picks, bans) {
-  let blue = 50
-  for (const c of picks.blue) blue += powerOf(c) * 0.55
-  for (const c of picks.red) blue -= powerOf(c) * 0.55
-  // Banning a strong champion denies it to the enemy: small swing.
-  for (const c of bans.blue) blue += powerOf(c) * 0.2
-  for (const c of bans.red) blue -= powerOf(c) * 0.2
-  blue += synergyBonus(picks.blue) - synergyBonus(picks.red)
+// `opts` = { gameStatsByChamp, pickWeight } — per-champion { picks, wins }
+// rows for the current game number, or null to use overall stats only;
+// pickWeight overrides the calibrated PICK_WEIGHT (used by the backtest
+// grid search; the app always uses the default).
+export function computeWinRate(picks, bans, opts = {}) {
+  const g = opts.gameStatsByChamp ?? null
+  const w = opts.pickWeight ?? PICK_WEIGHT
+  let blue = SIDE_BLUE_BASE
+  blue += w * (meanEdge(picks.blue, g) - meanEdge(picks.red, g))
+  blue += BAN_WEIGHT * (w / 5) * (sumEdge(bans.blue, g) - sumEdge(bans.red, g))
   return Math.min(95, Math.max(5, blue))
 }
 
 // One action's impact on Blue win %: { delta, label }.
 // `state` = { picks: {blue, red}, bans: {blue, red} } BEFORE the action.
-export function winRateImpact(action, state) {
-  const before = computeWinRate(state.picks, state.bans)
+// `opts` is forwarded to computeWinRate (game-number stats).
+export function winRateImpact(action, state, opts = {}) {
+  const before = computeWinRate(state.picks, state.bans, opts)
   const picks = {
     blue: [...state.picks.blue],
     red: [...state.picks.red],
@@ -110,7 +206,7 @@ export function winRateImpact(action, state) {
   const bans = { blue: [...state.bans.blue], red: [...state.bans.red] }
   if (action.kind === 'pick') picks[action.side].push(action.champion)
   else bans[action.side].push(action.champion)
-  const after = computeWinRate(picks, bans)
+  const after = computeWinRate(picks, bans, opts)
   const delta = after - before
   const verb = action.kind === 'pick' ? 'Pick' : 'Ban'
   const team = action.side === 'blue' ? 'Blue' : 'Red'
@@ -120,25 +216,29 @@ export function winRateImpact(action, state) {
   }
 }
 
-// Highest-power available champion — used for auto-pick on timer expiry
+// Highest-edge available champion — used for auto-pick on timer expiry
 // and as the enemy's fallback when it has no tendency preference.
-export function recommendChampion(available) {
+export function recommendChampion(available, gameStatsByChamp = null) {
   if (available.length === 0) return null
-  return [...available].sort((a, b) => powerOf(b) - powerOf(a))[0]
+  return [...available].sort(
+    (a, b) =>
+      championEdge(b, gameStatsByChamp?.[b.champion]) -
+      championEdge(a, gameStatsByChamp?.[a.champion]),
+  )[0]
 }
 
 // Enemy AI (deterministic, stable): on a pick it takes its own most-picked
-// champion that is still available, else the highest-power one; on a ban it
-// removes the highest-power available champion.
-export function enemyChoice(step, available, opponentTopPicks) {
+// champion that is still available, else the highest-edge one; on a ban it
+// removes the highest-edge available champion.
+export function enemyChoice(step, available, opponentTopPicks, gameStatsByChamp = null) {
   if (available.length === 0) return null
-  if (step.kind === 'ban') return recommendChampion(available)
+  if (step.kind === 'ban') return recommendChampion(available, gameStatsByChamp)
   const byName = new Map(available.map((c) => [c.champion, c]))
   const preferred = (opponentTopPicks ?? [])
     .filter((c) => byName.has(c.champion))
     .sort((a, b) => b.pick_rate - a.pick_rate)[0]
   if (preferred) return byName.get(preferred.champion)
-  return recommendChampion(available)
+  return recommendChampion(available, gameStatsByChamp)
 }
 
 export function formatPct(x, decimals = 1) {
