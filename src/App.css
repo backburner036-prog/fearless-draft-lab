@@ -544,6 +544,17 @@
   letter-spacing: 0.08em;
   color: var(--muted);
 }
+.role-pool-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.role-pool-row > strong { min-width: 52px; color: var(--muted); font-weight: 600; }
+.role-pool-row .pool-chip { display: inline-block; margin: 1px 4px 1px 0; }
+.role-pool-row .pool-chip.used { opacity: 0.45; }
 
 /* ---- sidebar: Fearless tracker (§5.5) ---- */
 .gold-tag { color: var(--gold); }

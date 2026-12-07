@@ -1,0 +1,1698 @@
+{
+ "generated_at_utc": "2026-12-07T04:10:09Z",
+ "source": "Aggregate statistics derived from the Cloud9 x JetBrains Sky's The Limit 2026 GRID starter meta CSVs (games.csv + rosters.csv). One observation per role slot per game: the blue-side champion vs the red-side champion in the same role. Only pairs with >= 8 games are kept. Raw GRID data is NOT in this repository.",
+ "games_used": 1726,
+ "min_games": 8,
+ "pairs": {
+  "K'Sante|Jayce": {
+   "games": 20,
+   "blue_wins": 13,
+   "blue_win_rate": 0.65
+  },
+  "Skarner|Sejuani": {
+   "games": 15,
+   "blue_wins": 10,
+   "blue_win_rate": 0.6667
+  },
+  "Miss Fortune|Corki": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Rell|Leona": {
+   "games": 23,
+   "blue_wins": 14,
+   "blue_win_rate": 0.6087
+  },
+  "Galio|Rumble": {
+   "games": 25,
+   "blue_wins": 15,
+   "blue_win_rate": 0.6
+  },
+  "Aurora|Taliyah": {
+   "games": 15,
+   "blue_wins": 11,
+   "blue_win_rate": 0.7333
+  },
+  "Kai'Sa|Xayah": {
+   "games": 18,
+   "blue_wins": 6,
+   "blue_win_rate": 0.3333
+  },
+  "Poppy|Rakan": {
+   "games": 8,
+   "blue_wins": 2,
+   "blue_win_rate": 0.25
+  },
+  "Varus|Kalista": {
+   "games": 14,
+   "blue_wins": 2,
+   "blue_win_rate": 0.1429
+  },
+  "Ambessa|Jayce": {
+   "games": 12,
+   "blue_wins": 5,
+   "blue_win_rate": 0.4167
+  },
+  "Wukong|Sejuani": {
+   "games": 12,
+   "blue_wins": 5,
+   "blue_win_rate": 0.4167
+  },
+  "K'Sante|Aurora": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Viktor|Orianna": {
+   "games": 17,
+   "blue_wins": 9,
+   "blue_win_rate": 0.5294
+  },
+  "Xayah|Kai'Sa": {
+   "games": 13,
+   "blue_wins": 10,
+   "blue_win_rate": 0.7692
+  },
+  "Rakan|Rell": {
+   "games": 22,
+   "blue_wins": 10,
+   "blue_win_rate": 0.4545
+  },
+  "Ashe|Ezreal": {
+   "games": 17,
+   "blue_wins": 9,
+   "blue_win_rate": 0.5294
+  },
+  "Corki|Yone": {
+   "games": 9,
+   "blue_wins": 3,
+   "blue_win_rate": 0.3333
+  },
+  "Kai'Sa|Ashe": {
+   "games": 10,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6
+  },
+  "Leona|Braum": {
+   "games": 15,
+   "blue_wins": 7,
+   "blue_win_rate": 0.4667
+  },
+  "Wukong|Xin Zhao": {
+   "games": 47,
+   "blue_wins": 25,
+   "blue_win_rate": 0.5319
+  },
+  "Taliyah|Viktor": {
+   "games": 11,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5455
+  },
+  "Rell|Poppy": {
+   "games": 9,
+   "blue_wins": 5,
+   "blue_win_rate": 0.5556
+  },
+  "Jax|Ambessa": {
+   "games": 10,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4
+  },
+  "Azir|Akali": {
+   "games": 11,
+   "blue_wins": 9,
+   "blue_win_rate": 0.8182
+  },
+  "Ezreal|Ashe": {
+   "games": 15,
+   "blue_wins": 7,
+   "blue_win_rate": 0.4667
+  },
+  "Leona|Rell": {
+   "games": 24,
+   "blue_wins": 10,
+   "blue_win_rate": 0.4167
+  },
+  "K'Sante|Rumble": {
+   "games": 34,
+   "blue_wins": 14,
+   "blue_win_rate": 0.4118
+  },
+  "Xin Zhao|Wukong": {
+   "games": 22,
+   "blue_wins": 7,
+   "blue_win_rate": 0.3182
+  },
+  "Varus|Corki": {
+   "games": 15,
+   "blue_wins": 11,
+   "blue_win_rate": 0.7333
+  },
+  "Renata Glasc|Rakan": {
+   "games": 11,
+   "blue_wins": 8,
+   "blue_win_rate": 0.7273
+  },
+  "Vi|Poppy": {
+   "games": 8,
+   "blue_wins": 7,
+   "blue_win_rate": 0.875
+  },
+  "Ahri|Azir": {
+   "games": 14,
+   "blue_wins": 8,
+   "blue_win_rate": 0.5714
+  },
+  "Ashe|Caitlyn": {
+   "games": 8,
+   "blue_wins": 7,
+   "blue_win_rate": 0.875
+  },
+  "Vi|Xin Zhao": {
+   "games": 46,
+   "blue_wins": 23,
+   "blue_win_rate": 0.5
+  },
+  "Rumble|Ambessa": {
+   "games": 24,
+   "blue_wins": 20,
+   "blue_win_rate": 0.8333
+  },
+  "Kalista|Varus": {
+   "games": 11,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5455
+  },
+  "Jayce|Ambessa": {
+   "games": 12,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5833
+  },
+  "Lillia|Sejuani": {
+   "games": 14,
+   "blue_wins": 9,
+   "blue_win_rate": 0.6429
+  },
+  "Varus|Miss Fortune": {
+   "games": 18,
+   "blue_wins": 15,
+   "blue_win_rate": 0.8333
+  },
+  "Vi|Pantheon": {
+   "games": 17,
+   "blue_wins": 11,
+   "blue_win_rate": 0.6471
+  },
+  "Ezreal|Xayah": {
+   "games": 11,
+   "blue_wins": 5,
+   "blue_win_rate": 0.4545
+  },
+  "Ornn|Rumble": {
+   "games": 25,
+   "blue_wins": 11,
+   "blue_win_rate": 0.44
+  },
+  "Corki|Caitlyn": {
+   "games": 9,
+   "blue_wins": 3,
+   "blue_win_rate": 0.3333
+  },
+  "Sejuani|Maokai": {
+   "games": 14,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5
+  },
+  "Rell|Alistar": {
+   "games": 33,
+   "blue_wins": 18,
+   "blue_win_rate": 0.5455
+  },
+  "Taliyah|Azir": {
+   "games": 53,
+   "blue_wins": 35,
+   "blue_win_rate": 0.6604
+  },
+  "Corki|Miss Fortune": {
+   "games": 8,
+   "blue_wins": 2,
+   "blue_win_rate": 0.25
+  },
+  "Alistar|Rell": {
+   "games": 20,
+   "blue_wins": 14,
+   "blue_win_rate": 0.7
+  },
+  "Maokai|Xin Zhao": {
+   "games": 10,
+   "blue_wins": 8,
+   "blue_win_rate": 0.8
+  },
+  "Viktor|Galio": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Rell|Braum": {
+   "games": 29,
+   "blue_wins": 16,
+   "blue_win_rate": 0.5517
+  },
+  "Skarner|Ivern": {
+   "games": 9,
+   "blue_wins": 3,
+   "blue_win_rate": 0.3333
+  },
+  "Azir|Viktor": {
+   "games": 11,
+   "blue_wins": 7,
+   "blue_win_rate": 0.6364
+  },
+  "Sejuani|Wukong": {
+   "games": 16,
+   "blue_wins": 12,
+   "blue_win_rate": 0.75
+  },
+  "Ezreal|Miss Fortune": {
+   "games": 17,
+   "blue_wins": 8,
+   "blue_win_rate": 0.4706
+  },
+  "Rumble|Jayce": {
+   "games": 16,
+   "blue_wins": 11,
+   "blue_win_rate": 0.6875
+  },
+  "Leona|Rakan": {
+   "games": 16,
+   "blue_wins": 8,
+   "blue_win_rate": 0.5
+  },
+  "Ambessa|K'Sante": {
+   "games": 17,
+   "blue_wins": 12,
+   "blue_win_rate": 0.7059
+  },
+  "Yone|Akali": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Ezreal|Varus": {
+   "games": 33,
+   "blue_wins": 17,
+   "blue_win_rate": 0.5152
+  },
+  "Alistar|Leona": {
+   "games": 9,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6667
+  },
+  "Sejuani|Vi": {
+   "games": 14,
+   "blue_wins": 8,
+   "blue_win_rate": 0.5714
+  },
+  "Azir|Yone": {
+   "games": 21,
+   "blue_wins": 9,
+   "blue_win_rate": 0.4286
+  },
+  "Corki|Kai'Sa": {
+   "games": 20,
+   "blue_wins": 8,
+   "blue_win_rate": 0.4
+  },
+  "Vi|Sejuani": {
+   "games": 22,
+   "blue_wins": 9,
+   "blue_win_rate": 0.4091
+  },
+  "Yone|Azir": {
+   "games": 22,
+   "blue_wins": 16,
+   "blue_win_rate": 0.7273
+  },
+  "Ezreal|Corki": {
+   "games": 25,
+   "blue_wins": 15,
+   "blue_win_rate": 0.6
+  },
+  "Maokai|Sejuani": {
+   "games": 9,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6667
+  },
+  "Viktor|Hwei": {
+   "games": 12,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5833
+  },
+  "Corki|Varus": {
+   "games": 15,
+   "blue_wins": 6,
+   "blue_win_rate": 0.4
+  },
+  "K'Sante|Ambessa": {
+   "games": 26,
+   "blue_wins": 13,
+   "blue_win_rate": 0.5
+  },
+  "Corki|Ezreal": {
+   "games": 20,
+   "blue_wins": 7,
+   "blue_win_rate": 0.35
+  },
+  "Rell|Rakan": {
+   "games": 29,
+   "blue_wins": 16,
+   "blue_win_rate": 0.5517
+  },
+  "Xin Zhao|Nidalee": {
+   "games": 8,
+   "blue_wins": 3,
+   "blue_win_rate": 0.375
+  },
+  "Viktor|Yone": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Yone|Taliyah": {
+   "games": 10,
+   "blue_wins": 7,
+   "blue_win_rate": 0.7
+  },
+  "Ambessa|Rumble": {
+   "games": 28,
+   "blue_wins": 15,
+   "blue_win_rate": 0.5357
+  },
+  "Skarner|Vi": {
+   "games": 8,
+   "blue_wins": 5,
+   "blue_win_rate": 0.625
+  },
+  "Ahri|Yone": {
+   "games": 17,
+   "blue_wins": 5,
+   "blue_win_rate": 0.2941
+  },
+  "Sion|Renekton": {
+   "games": 13,
+   "blue_wins": 9,
+   "blue_win_rate": 0.6923
+  },
+  "Braum|Neeko": {
+   "games": 8,
+   "blue_wins": 3,
+   "blue_win_rate": 0.375
+  },
+  "Kai'Sa|Miss Fortune": {
+   "games": 10,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6
+  },
+  "Xin Zhao|Sejuani": {
+   "games": 25,
+   "blue_wins": 15,
+   "blue_win_rate": 0.6
+  },
+  "Neeko|Nautilus": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Kai'Sa|Jhin": {
+   "games": 9,
+   "blue_wins": 5,
+   "blue_win_rate": 0.5556
+  },
+  "Maokai|Vi": {
+   "games": 8,
+   "blue_wins": 4,
+   "blue_win_rate": 0.5
+  },
+  "Rumble|Galio": {
+   "games": 21,
+   "blue_wins": 12,
+   "blue_win_rate": 0.5714
+  },
+  "Sejuani|Xin Zhao": {
+   "games": 15,
+   "blue_wins": 4,
+   "blue_win_rate": 0.2667
+  },
+  "Ambessa|Jax": {
+   "games": 8,
+   "blue_wins": 6,
+   "blue_win_rate": 0.75
+  },
+  "Kai'Sa|Ezreal": {
+   "games": 36,
+   "blue_wins": 27,
+   "blue_win_rate": 0.75
+  },
+  "Renekton|Gnar": {
+   "games": 13,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5385
+  },
+  "Xin Zhao|Vi": {
+   "games": 36,
+   "blue_wins": 18,
+   "blue_win_rate": 0.5
+  },
+  "Rumble|Aurora": {
+   "games": 23,
+   "blue_wins": 13,
+   "blue_win_rate": 0.5652
+  },
+  "Gnar|K'Sante": {
+   "games": 12,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5833
+  },
+  "Viktor|Sylas": {
+   "games": 20,
+   "blue_wins": 11,
+   "blue_win_rate": 0.55
+  },
+  "Kai'Sa|Varus": {
+   "games": 9,
+   "blue_wins": 5,
+   "blue_win_rate": 0.5556
+  },
+  "Poppy|Rell": {
+   "games": 10,
+   "blue_wins": 7,
+   "blue_win_rate": 0.7
+  },
+  "Pantheon|Xin Zhao": {
+   "games": 25,
+   "blue_wins": 11,
+   "blue_win_rate": 0.44
+  },
+  "Rakan|Nautilus": {
+   "games": 21,
+   "blue_wins": 13,
+   "blue_win_rate": 0.619
+  },
+  "Jayce|Rumble": {
+   "games": 27,
+   "blue_wins": 11,
+   "blue_win_rate": 0.4074
+  },
+  "Taliyah|Ahri": {
+   "games": 40,
+   "blue_wins": 23,
+   "blue_win_rate": 0.575
+  },
+  "Neeko|Renata Glasc": {
+   "games": 10,
+   "blue_wins": 7,
+   "blue_win_rate": 0.7
+  },
+  "K'Sante|Gnar": {
+   "games": 14,
+   "blue_wins": 9,
+   "blue_win_rate": 0.6429
+  },
+  "Corki|Ashe": {
+   "games": 10,
+   "blue_wins": 5,
+   "blue_win_rate": 0.5
+  },
+  "Nautilus|Rell": {
+   "games": 36,
+   "blue_wins": 15,
+   "blue_win_rate": 0.4167
+  },
+  "Renekton|K'Sante": {
+   "games": 19,
+   "blue_wins": 11,
+   "blue_win_rate": 0.5789
+  },
+  "Ezreal|Kai'Sa": {
+   "games": 21,
+   "blue_wins": 9,
+   "blue_win_rate": 0.4286
+  },
+  "Alistar|Rakan": {
+   "games": 50,
+   "blue_wins": 24,
+   "blue_win_rate": 0.48
+  },
+  "Azir|Aurora": {
+   "games": 13,
+   "blue_wins": 8,
+   "blue_win_rate": 0.6154
+  },
+  "Azir|Orianna": {
+   "games": 21,
+   "blue_wins": 11,
+   "blue_win_rate": 0.5238
+  },
+  "Ashe|Jhin": {
+   "games": 12,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5833
+  },
+  "Ambessa|Renekton": {
+   "games": 24,
+   "blue_wins": 11,
+   "blue_win_rate": 0.4583
+  },
+  "Vi|Wukong": {
+   "games": 20,
+   "blue_wins": 11,
+   "blue_win_rate": 0.55
+  },
+  "Rumble|K'Sante": {
+   "games": 27,
+   "blue_wins": 18,
+   "blue_win_rate": 0.6667
+  },
+  "Jhin|Varus": {
+   "games": 19,
+   "blue_wins": 12,
+   "blue_win_rate": 0.6316
+  },
+  "Rell|Renata Glasc": {
+   "games": 8,
+   "blue_wins": 5,
+   "blue_win_rate": 0.625
+  },
+  "Caitlyn|Jhin": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Nocturne|Wukong": {
+   "games": 10,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6
+  },
+  "Rakan|Leona": {
+   "games": 17,
+   "blue_wins": 11,
+   "blue_win_rate": 0.6471
+  },
+  "Caitlyn|Ezreal": {
+   "games": 11,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5455
+  },
+  "Sejuani|Lillia": {
+   "games": 8,
+   "blue_wins": 1,
+   "blue_win_rate": 0.125
+  },
+  "Bard|Rell": {
+   "games": 9,
+   "blue_wins": 7,
+   "blue_win_rate": 0.7778
+  },
+  "Alistar|Nautilus": {
+   "games": 19,
+   "blue_wins": 10,
+   "blue_win_rate": 0.5263
+  },
+  "Azir|Sylas": {
+   "games": 10,
+   "blue_wins": 7,
+   "blue_win_rate": 0.7
+  },
+  "Wukong|Vi": {
+   "games": 16,
+   "blue_wins": 11,
+   "blue_win_rate": 0.6875
+  },
+  "Aurora|Ahri": {
+   "games": 8,
+   "blue_wins": 5,
+   "blue_win_rate": 0.625
+  },
+  "Orianna|Akali": {
+   "games": 19,
+   "blue_wins": 9,
+   "blue_win_rate": 0.4737
+  },
+  "Braum|Rell": {
+   "games": 26,
+   "blue_wins": 11,
+   "blue_win_rate": 0.4231
+  },
+  "Nocturne|Vi": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Orianna|Taliyah": {
+   "games": 10,
+   "blue_wins": 3,
+   "blue_win_rate": 0.3
+  },
+  "Nautilus|Leona": {
+   "games": 21,
+   "blue_wins": 12,
+   "blue_win_rate": 0.5714
+  },
+  "Ambessa|Camille": {
+   "games": 13,
+   "blue_wins": 4,
+   "blue_win_rate": 0.3077
+  },
+  "Ashe|Varus": {
+   "games": 8,
+   "blue_wins": 4,
+   "blue_win_rate": 0.5
+  },
+  "Leona|Poppy": {
+   "games": 9,
+   "blue_wins": 2,
+   "blue_win_rate": 0.2222
+  },
+  "Jayce|K'Sante": {
+   "games": 15,
+   "blue_wins": 7,
+   "blue_win_rate": 0.4667
+  },
+  "Vi|Maokai": {
+   "games": 10,
+   "blue_wins": 2,
+   "blue_win_rate": 0.2
+  },
+  "Sylas|Azir": {
+   "games": 9,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6667
+  },
+  "Xayah|Ezreal": {
+   "games": 15,
+   "blue_wins": 10,
+   "blue_win_rate": 0.6667
+  },
+  "Gnar|Renekton": {
+   "games": 13,
+   "blue_wins": 9,
+   "blue_win_rate": 0.6923
+  },
+  "Poppy|Alistar": {
+   "games": 12,
+   "blue_wins": 8,
+   "blue_win_rate": 0.6667
+  },
+  "Miss Fortune|Ezreal": {
+   "games": 21,
+   "blue_wins": 12,
+   "blue_win_rate": 0.5714
+  },
+  "Ahri|Taliyah": {
+   "games": 30,
+   "blue_wins": 11,
+   "blue_win_rate": 0.3667
+  },
+  "Rumble|Aatrox": {
+   "games": 9,
+   "blue_wins": 7,
+   "blue_win_rate": 0.7778
+  },
+  "Pantheon|Sejuani": {
+   "games": 9,
+   "blue_wins": 3,
+   "blue_win_rate": 0.3333
+  },
+  "Azir|Taliyah": {
+   "games": 55,
+   "blue_wins": 22,
+   "blue_win_rate": 0.4
+  },
+  "Ahri|Aurora": {
+   "games": 8,
+   "blue_wins": 4,
+   "blue_win_rate": 0.5
+  },
+  "Aurora|Viktor": {
+   "games": 11,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5455
+  },
+  "Bard|Rakan": {
+   "games": 13,
+   "blue_wins": 5,
+   "blue_win_rate": 0.3846
+  },
+  "Sylas|Ahri": {
+   "games": 10,
+   "blue_wins": 3,
+   "blue_win_rate": 0.3
+  },
+  "Varus|Ezreal": {
+   "games": 41,
+   "blue_wins": 20,
+   "blue_win_rate": 0.4878
+  },
+  "Aurora|Azir": {
+   "games": 11,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5455
+  },
+  "Azir|Ahri": {
+   "games": 25,
+   "blue_wins": 15,
+   "blue_win_rate": 0.6
+  },
+  "Rumble|Ornn": {
+   "games": 34,
+   "blue_wins": 12,
+   "blue_win_rate": 0.3529
+  },
+  "Nautilus|Poppy": {
+   "games": 12,
+   "blue_wins": 5,
+   "blue_win_rate": 0.4167
+  },
+  "Jhin|Kai'Sa": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Viktor|Taliyah": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Nautilus|Bard": {
+   "games": 8,
+   "blue_wins": 5,
+   "blue_win_rate": 0.625
+  },
+  "Jayce|Sion": {
+   "games": 27,
+   "blue_wins": 14,
+   "blue_win_rate": 0.5185
+  },
+  "Yone|Aurora": {
+   "games": 8,
+   "blue_wins": 3,
+   "blue_win_rate": 0.375
+  },
+  "Ahri|Sylas": {
+   "games": 10,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4
+  },
+  "Sylas|Viktor": {
+   "games": 8,
+   "blue_wins": 6,
+   "blue_win_rate": 0.75
+  },
+  "Braum|Rakan": {
+   "games": 14,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5
+  },
+  "Pantheon|Vi": {
+   "games": 11,
+   "blue_wins": 7,
+   "blue_win_rate": 0.6364
+  },
+  "Alistar|Neeko": {
+   "games": 9,
+   "blue_wins": 5,
+   "blue_win_rate": 0.5556
+  },
+  "Taliyah|Orianna": {
+   "games": 10,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4
+  },
+  "Jax|K'Sante": {
+   "games": 8,
+   "blue_wins": 6,
+   "blue_win_rate": 0.75
+  },
+  "Rakan|Neeko": {
+   "games": 11,
+   "blue_wins": 7,
+   "blue_win_rate": 0.6364
+  },
+  "Skarner|Xin Zhao": {
+   "games": 14,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5
+  },
+  "Ashe|Corki": {
+   "games": 11,
+   "blue_wins": 7,
+   "blue_win_rate": 0.6364
+  },
+  "Braum|Nautilus": {
+   "games": 11,
+   "blue_wins": 5,
+   "blue_win_rate": 0.4545
+  },
+  "Leona|Alistar": {
+   "games": 13,
+   "blue_wins": 5,
+   "blue_win_rate": 0.3846
+  },
+  "Jhin|Ashe": {
+   "games": 12,
+   "blue_wins": 9,
+   "blue_win_rate": 0.75
+  },
+  "Skarner|Maokai": {
+   "games": 8,
+   "blue_wins": 4,
+   "blue_win_rate": 0.5
+  },
+  "Jhin|Miss Fortune": {
+   "games": 15,
+   "blue_wins": 10,
+   "blue_win_rate": 0.6667
+  },
+  "Jax|Gnar": {
+   "games": 8,
+   "blue_wins": 4,
+   "blue_win_rate": 0.5
+  },
+  "Sivir|Varus": {
+   "games": 9,
+   "blue_wins": 3,
+   "blue_win_rate": 0.3333
+  },
+  "Azir|Ziggs": {
+   "games": 11,
+   "blue_wins": 5,
+   "blue_win_rate": 0.4545
+  },
+  "Xayah|Jhin": {
+   "games": 8,
+   "blue_wins": 5,
+   "blue_win_rate": 0.625
+  },
+  "Rell|Nautilus": {
+   "games": 22,
+   "blue_wins": 11,
+   "blue_win_rate": 0.5
+  },
+  "Nautilus|Rakan": {
+   "games": 11,
+   "blue_wins": 2,
+   "blue_win_rate": 0.1818
+  },
+  "Aurora|Ryze": {
+   "games": 12,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5
+  },
+  "Zeri|Lucian": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Rakan|Alistar": {
+   "games": 47,
+   "blue_wins": 24,
+   "blue_win_rate": 0.5106
+  },
+  "Ryze|Ahri": {
+   "games": 11,
+   "blue_wins": 7,
+   "blue_win_rate": 0.6364
+  },
+  "Sivir|Kai'Sa": {
+   "games": 15,
+   "blue_wins": 6,
+   "blue_win_rate": 0.4
+  },
+  "Sion|Gnar": {
+   "games": 14,
+   "blue_wins": 8,
+   "blue_win_rate": 0.5714
+  },
+  "Miss Fortune|Jhin": {
+   "games": 14,
+   "blue_wins": 9,
+   "blue_win_rate": 0.6429
+  },
+  "Alistar|Bard": {
+   "games": 14,
+   "blue_wins": 11,
+   "blue_win_rate": 0.7857
+  },
+  "Zeri|Sivir": {
+   "games": 12,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5
+  },
+  "Sejuani|Skarner": {
+   "games": 13,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5385
+  },
+  "Sion|Aatrox": {
+   "games": 18,
+   "blue_wins": 8,
+   "blue_win_rate": 0.4444
+  },
+  "Varus|Jhin": {
+   "games": 39,
+   "blue_wins": 26,
+   "blue_win_rate": 0.6667
+  },
+  "Wukong|Trundle": {
+   "games": 17,
+   "blue_wins": 11,
+   "blue_win_rate": 0.6471
+  },
+  "Orianna|Azir": {
+   "games": 24,
+   "blue_wins": 12,
+   "blue_win_rate": 0.5
+  },
+  "Nautilus|Braum": {
+   "games": 14,
+   "blue_wins": 6,
+   "blue_win_rate": 0.4286
+  },
+  "Vi|Nocturne": {
+   "games": 8,
+   "blue_wins": 6,
+   "blue_win_rate": 0.75
+  },
+  "Sion|Cho'Gath": {
+   "games": 10,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6
+  },
+  "Ryze|Anivia": {
+   "games": 18,
+   "blue_wins": 10,
+   "blue_win_rate": 0.5556
+  },
+  "Leona|Nautilus": {
+   "games": 12,
+   "blue_wins": 4,
+   "blue_win_rate": 0.3333
+  },
+  "Pantheon|Wukong": {
+   "games": 18,
+   "blue_wins": 3,
+   "blue_win_rate": 0.1667
+  },
+  "Xin Zhao|Pantheon": {
+   "games": 30,
+   "blue_wins": 19,
+   "blue_win_rate": 0.6333
+  },
+  "Viktor|Ryze": {
+   "games": 16,
+   "blue_wins": 4,
+   "blue_win_rate": 0.25
+  },
+  "Rumble|Gwen": {
+   "games": 31,
+   "blue_wins": 14,
+   "blue_win_rate": 0.4516
+  },
+  "Nocturne|Pantheon": {
+   "games": 11,
+   "blue_wins": 3,
+   "blue_win_rate": 0.2727
+  },
+  "Vi|Skarner": {
+   "games": 8,
+   "blue_wins": 2,
+   "blue_win_rate": 0.25
+  },
+  "Alistar|Braum": {
+   "games": 15,
+   "blue_wins": 11,
+   "blue_win_rate": 0.7333
+  },
+  "Gwen|Jax": {
+   "games": 18,
+   "blue_wins": 3,
+   "blue_win_rate": 0.1667
+  },
+  "Gwen|Aurora": {
+   "games": 13,
+   "blue_wins": 10,
+   "blue_win_rate": 0.7692
+  },
+  "Skarner|Pantheon": {
+   "games": 12,
+   "blue_wins": 3,
+   "blue_win_rate": 0.25
+  },
+  "Kai'Sa|Corki": {
+   "games": 15,
+   "blue_wins": 9,
+   "blue_win_rate": 0.6
+  },
+  "Neeko|Rell": {
+   "games": 14,
+   "blue_wins": 9,
+   "blue_win_rate": 0.6429
+  },
+  "Nautilus|Alistar": {
+   "games": 27,
+   "blue_wins": 10,
+   "blue_win_rate": 0.3704
+  },
+  "Naafiri|Vi": {
+   "games": 11,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5455
+  },
+  "Gwen|Rumble": {
+   "games": 32,
+   "blue_wins": 16,
+   "blue_win_rate": 0.5
+  },
+  "Aatrox|Ambessa": {
+   "games": 16,
+   "blue_wins": 7,
+   "blue_win_rate": 0.4375
+  },
+  "Gwen|Jayce": {
+   "games": 15,
+   "blue_wins": 10,
+   "blue_win_rate": 0.6667
+  },
+  "Xin Zhao|Skarner": {
+   "games": 23,
+   "blue_wins": 13,
+   "blue_win_rate": 0.5652
+  },
+  "Gwen|Ambessa": {
+   "games": 27,
+   "blue_wins": 14,
+   "blue_win_rate": 0.5185
+  },
+  "Ryze|Orianna": {
+   "games": 21,
+   "blue_wins": 6,
+   "blue_win_rate": 0.2857
+  },
+  "Naafiri|Xin Zhao": {
+   "games": 19,
+   "blue_wins": 10,
+   "blue_win_rate": 0.5263
+  },
+  "Corki|Jhin": {
+   "games": 17,
+   "blue_wins": 11,
+   "blue_win_rate": 0.6471
+  },
+  "Ashe|Miss Fortune": {
+   "games": 18,
+   "blue_wins": 10,
+   "blue_win_rate": 0.5556
+  },
+  "Vi|Naafiri": {
+   "games": 11,
+   "blue_wins": 4,
+   "blue_win_rate": 0.3636
+  },
+  "Sejuani|Pantheon": {
+   "games": 10,
+   "blue_wins": 5,
+   "blue_win_rate": 0.5
+  },
+  "Gnar|Ambessa": {
+   "games": 8,
+   "blue_wins": 5,
+   "blue_win_rate": 0.625
+  },
+  "Kai'Sa|Sivir": {
+   "games": 10,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6
+  },
+  "Braum|Alistar": {
+   "games": 23,
+   "blue_wins": 10,
+   "blue_win_rate": 0.4348
+  },
+  "Ryze|Taliyah": {
+   "games": 21,
+   "blue_wins": 7,
+   "blue_win_rate": 0.3333
+  },
+  "Jarvan IV|Xin Zhao": {
+   "games": 23,
+   "blue_wins": 11,
+   "blue_win_rate": 0.4783
+  },
+  "Ahri|Ryze": {
+   "games": 13,
+   "blue_wins": 6,
+   "blue_win_rate": 0.4615
+  },
+  "Ryze|Azir": {
+   "games": 9,
+   "blue_wins": 3,
+   "blue_win_rate": 0.3333
+  },
+  "Jhin|Ezreal": {
+   "games": 16,
+   "blue_wins": 5,
+   "blue_win_rate": 0.3125
+  },
+  "Gnar|Aatrox": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Galio|Ryze": {
+   "games": 9,
+   "blue_wins": 5,
+   "blue_win_rate": 0.5556
+  },
+  "Neeko|Karma": {
+   "games": 18,
+   "blue_wins": 9,
+   "blue_win_rate": 0.5
+  },
+  "Xin Zhao|Naafiri": {
+   "games": 11,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5455
+  },
+  "Jayce|Yorick": {
+   "games": 9,
+   "blue_wins": 7,
+   "blue_win_rate": 0.7778
+  },
+  "Jarvan IV|Sejuani": {
+   "games": 8,
+   "blue_wins": 1,
+   "blue_win_rate": 0.125
+  },
+  "Taliyah|Ryze": {
+   "games": 27,
+   "blue_wins": 15,
+   "blue_win_rate": 0.5556
+  },
+  "Aurora|Rumble": {
+   "games": 20,
+   "blue_wins": 12,
+   "blue_win_rate": 0.6
+  },
+  "Akali|Orianna": {
+   "games": 10,
+   "blue_wins": 7,
+   "blue_win_rate": 0.7
+  },
+  "Neeko|Rakan": {
+   "games": 11,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5455
+  },
+  "Ambessa|Gwen": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Ambessa|Sion": {
+   "games": 14,
+   "blue_wins": 10,
+   "blue_win_rate": 0.7143
+  },
+  "Rakan|Bard": {
+   "games": 14,
+   "blue_wins": 8,
+   "blue_win_rate": 0.5714
+  },
+  "Karma|Neeko": {
+   "games": 14,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5
+  },
+  "Xin Zhao|Jarvan IV": {
+   "games": 23,
+   "blue_wins": 11,
+   "blue_win_rate": 0.4783
+  },
+  "Aatrox|Renekton": {
+   "games": 10,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4
+  },
+  "Sion|Jayce": {
+   "games": 12,
+   "blue_wins": 9,
+   "blue_win_rate": 0.75
+  },
+  "Orianna|Viktor": {
+   "games": 8,
+   "blue_wins": 7,
+   "blue_win_rate": 0.875
+  },
+  "Poppy|Vi": {
+   "games": 8,
+   "blue_wins": 2,
+   "blue_win_rate": 0.25
+  },
+  "Skarner|Wukong": {
+   "games": 14,
+   "blue_wins": 6,
+   "blue_win_rate": 0.4286
+  },
+  "Neeko|Alistar": {
+   "games": 20,
+   "blue_wins": 13,
+   "blue_win_rate": 0.65
+  },
+  "Ambessa|Aatrox": {
+   "games": 12,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5
+  },
+  "Lucian|Kai'Sa": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Ezreal|Jhin": {
+   "games": 14,
+   "blue_wins": 5,
+   "blue_win_rate": 0.3571
+  },
+  "Ryze|Galio": {
+   "games": 8,
+   "blue_wins": 4,
+   "blue_win_rate": 0.5
+  },
+  "Wukong|Jarvan IV": {
+   "games": 12,
+   "blue_wins": 9,
+   "blue_win_rate": 0.75
+  },
+  "Ryze|Viktor": {
+   "games": 9,
+   "blue_wins": 3,
+   "blue_win_rate": 0.3333
+  },
+  "Aatrox|Sion": {
+   "games": 12,
+   "blue_wins": 5,
+   "blue_win_rate": 0.4167
+  },
+  "Nautilus|Neeko": {
+   "games": 14,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5
+  },
+  "Lucian|Ezreal": {
+   "games": 14,
+   "blue_wins": 5,
+   "blue_win_rate": 0.3571
+  },
+  "Nami|Karma": {
+   "games": 11,
+   "blue_wins": 5,
+   "blue_win_rate": 0.4545
+  },
+  "Yone|Ryze": {
+   "games": 8,
+   "blue_wins": 4,
+   "blue_win_rate": 0.5
+  },
+  "Poppy|Wukong": {
+   "games": 12,
+   "blue_wins": 8,
+   "blue_win_rate": 0.6667
+  },
+  "Lulu|Nami": {
+   "games": 19,
+   "blue_wins": 7,
+   "blue_win_rate": 0.3684
+  },
+  "Rumble|Sion": {
+   "games": 19,
+   "blue_wins": 12,
+   "blue_win_rate": 0.6316
+  },
+  "Annie|Ahri": {
+   "games": 8,
+   "blue_wins": 1,
+   "blue_win_rate": 0.125
+  },
+  "Sion|Ambessa": {
+   "games": 14,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5
+  },
+  "Nami|Lulu": {
+   "games": 12,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5833
+  },
+  "Ezreal|Lucian": {
+   "games": 10,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6
+  },
+  "Karma|Nami": {
+   "games": 8,
+   "blue_wins": 3,
+   "blue_win_rate": 0.375
+  },
+  "Ryze|Cassiopeia": {
+   "games": 13,
+   "blue_wins": 6,
+   "blue_win_rate": 0.4615
+  },
+  "Lucian|Corki": {
+   "games": 12,
+   "blue_wins": 8,
+   "blue_win_rate": 0.6667
+  },
+  "Leona|Neeko": {
+   "games": 9,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6667
+  },
+  "Rell|Neeko": {
+   "games": 13,
+   "blue_wins": 6,
+   "blue_win_rate": 0.4615
+  },
+  "Ezreal|Caitlyn": {
+   "games": 13,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5385
+  },
+  "Annie|Ryze": {
+   "games": 14,
+   "blue_wins": 5,
+   "blue_win_rate": 0.3571
+  },
+  "Wukong|Pantheon": {
+   "games": 13,
+   "blue_wins": 5,
+   "blue_win_rate": 0.3846
+  },
+  "Xayah|Lucian": {
+   "games": 14,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5
+  },
+  "Rakan|Nami": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Annie|Galio": {
+   "games": 13,
+   "blue_wins": 9,
+   "blue_win_rate": 0.6923
+  },
+  "Orianna|Galio": {
+   "games": 14,
+   "blue_wins": 8,
+   "blue_win_rate": 0.5714
+  },
+  "Annie|Taliyah": {
+   "games": 10,
+   "blue_wins": 7,
+   "blue_win_rate": 0.7
+  },
+  "Cassiopeia|Ryze": {
+   "games": 12,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5833
+  },
+  "Xin Zhao|Trundle": {
+   "games": 8,
+   "blue_wins": 5,
+   "blue_win_rate": 0.625
+  },
+  "Lucian|Senna": {
+   "games": 9,
+   "blue_wins": 2,
+   "blue_win_rate": 0.2222
+  },
+  "Nocturne|Xin Zhao": {
+   "games": 12,
+   "blue_wins": 5,
+   "blue_win_rate": 0.4167
+  },
+  "Galio|Viktor": {
+   "games": 8,
+   "blue_wins": 5,
+   "blue_win_rate": 0.625
+  },
+  "Galio|Annie": {
+   "games": 11,
+   "blue_wins": 7,
+   "blue_win_rate": 0.6364
+  },
+  "Jax|Yorick": {
+   "games": 8,
+   "blue_wins": 5,
+   "blue_win_rate": 0.625
+  },
+  "Trundle|Xin Zhao": {
+   "games": 10,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6
+  },
+  "K'Sante|Renekton": {
+   "games": 11,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5455
+  },
+  "Renekton|Sion": {
+   "games": 15,
+   "blue_wins": 12,
+   "blue_win_rate": 0.8
+  },
+  "Orianna|Ryze": {
+   "games": 11,
+   "blue_wins": 7,
+   "blue_win_rate": 0.6364
+  },
+  "Varus|Lucian": {
+   "games": 8,
+   "blue_wins": 4,
+   "blue_win_rate": 0.5
+  },
+  "Trundle|Wukong": {
+   "games": 12,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5
+  },
+  "Corki|Lucian": {
+   "games": 12,
+   "blue_wins": 6,
+   "blue_win_rate": 0.5
+  },
+  "Nocturne|Jarvan IV": {
+   "games": 12,
+   "blue_wins": 3,
+   "blue_win_rate": 0.25
+  },
+  "Sivir|Ezreal": {
+   "games": 8,
+   "blue_wins": 6,
+   "blue_win_rate": 0.75
+  },
+  "Bard|Karma": {
+   "games": 8,
+   "blue_wins": 5,
+   "blue_win_rate": 0.625
+  },
+  "Trundle|Jarvan IV": {
+   "games": 9,
+   "blue_wins": 3,
+   "blue_win_rate": 0.3333
+  },
+  "Neeko|Bard": {
+   "games": 24,
+   "blue_wins": 12,
+   "blue_win_rate": 0.5
+  },
+  "Aurora|Annie": {
+   "games": 10,
+   "blue_wins": 2,
+   "blue_win_rate": 0.2
+  },
+  "Annie|Orianna": {
+   "games": 12,
+   "blue_wins": 4,
+   "blue_win_rate": 0.3333
+  },
+  "Vi|Trundle": {
+   "games": 8,
+   "blue_wins": 7,
+   "blue_win_rate": 0.875
+  },
+  "Sivir|Corki": {
+   "games": 9,
+   "blue_wins": 7,
+   "blue_win_rate": 0.7778
+  },
+  "Varus|Sivir": {
+   "games": 16,
+   "blue_wins": 11,
+   "blue_win_rate": 0.6875
+  },
+  "Trundle|Vi": {
+   "games": 9,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6667
+  },
+  "Jarvan IV|Wukong": {
+   "games": 10,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4
+  },
+  "Galio|Orianna": {
+   "games": 20,
+   "blue_wins": 9,
+   "blue_win_rate": 0.45
+  },
+  "Sion|K'Sante": {
+   "games": 13,
+   "blue_wins": 9,
+   "blue_win_rate": 0.6923
+  },
+  "Bard|Neeko": {
+   "games": 8,
+   "blue_wins": 5,
+   "blue_win_rate": 0.625
+  },
+  "Vi|Jarvan IV": {
+   "games": 10,
+   "blue_wins": 3,
+   "blue_win_rate": 0.3
+  },
+  "Corki|Sivir": {
+   "games": 9,
+   "blue_wins": 5,
+   "blue_win_rate": 0.5556
+  },
+  "Sion|Rumble": {
+   "games": 17,
+   "blue_wins": 9,
+   "blue_win_rate": 0.5294
+  },
+  "Yunara|Xayah": {
+   "games": 11,
+   "blue_wins": 7,
+   "blue_win_rate": 0.6364
+  },
+  "Yunara|Kai'Sa": {
+   "games": 13,
+   "blue_wins": 8,
+   "blue_win_rate": 0.6154
+  },
+  "Ryze|Annie": {
+   "games": 14,
+   "blue_wins": 8,
+   "blue_win_rate": 0.5714
+  },
+  "Yunara|Corki": {
+   "games": 30,
+   "blue_wins": 12,
+   "blue_win_rate": 0.4
+  },
+  "Xayah|Corki": {
+   "games": 10,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6
+  },
+  "Pantheon|Jarvan IV": {
+   "games": 19,
+   "blue_wins": 10,
+   "blue_win_rate": 0.5263
+  },
+  "Neeko|Lulu": {
+   "games": 10,
+   "blue_wins": 6,
+   "blue_win_rate": 0.6
+  },
+  "Rell|Bard": {
+   "games": 8,
+   "blue_wins": 4,
+   "blue_win_rate": 0.5
+  },
+  "Pantheon|Skarner": {
+   "games": 9,
+   "blue_wins": 5,
+   "blue_win_rate": 0.5556
+  },
+  "Bard|Alistar": {
+   "games": 15,
+   "blue_wins": 8,
+   "blue_win_rate": 0.5333
+  },
+  "Corki|Yunara": {
+   "games": 22,
+   "blue_wins": 7,
+   "blue_win_rate": 0.3182
+  },
+  "Jhin|Corki": {
+   "games": 8,
+   "blue_wins": 3,
+   "blue_win_rate": 0.375
+  },
+  "Yunara|Aphelios": {
+   "games": 13,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5385
+  },
+  "Lulu|Neeko": {
+   "games": 8,
+   "blue_wins": 4,
+   "blue_win_rate": 0.5
+  },
+  "Jarvan IV|Pantheon": {
+   "games": 12,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5833
+  },
+  "K'Sante|Sion": {
+   "games": 9,
+   "blue_wins": 3,
+   "blue_win_rate": 0.3333
+  },
+  "Seraphine|Karma": {
+   "games": 9,
+   "blue_wins": 7,
+   "blue_win_rate": 0.7778
+  },
+  "Jarvan IV|Vi": {
+   "games": 9,
+   "blue_wins": 4,
+   "blue_win_rate": 0.4444
+  },
+  "Anivia|Ryze": {
+   "games": 8,
+   "blue_wins": 4,
+   "blue_win_rate": 0.5
+  },
+  "Karma|Bard": {
+   "games": 8,
+   "blue_wins": 4,
+   "blue_win_rate": 0.5
+  },
+  "Bard|Seraphine": {
+   "games": 12,
+   "blue_wins": 7,
+   "blue_win_rate": 0.5833
+  },
+  "Seraphine|Nami": {
+   "games": 8,
+   "blue_wins": 6,
+   "blue_win_rate": 0.75
+  }
+ }
+}

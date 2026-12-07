@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import championsRaw from './data/champions.json'
 import byGameNumber from './data/champions-by-game-number.json'
 import cloud9 from './data/cloud9-kia.json'
+import draftOrder from './data/draft-order.json'
 import meta from './data/meta.json'
 import topTeams from './data/top-teams.json'
 import { roleOf } from './data/champion-roles.js'
@@ -42,6 +43,7 @@ const OPPONENTS = [
     wins: cloud9.wins,
     win_rate: cloud9.win_rate,
     top_picks: cloud9.champion_pool,
+    draft: draftOrder.teams[cloud9.team] ?? null,
   },
   ...topTeams.map((t) => ({
     id: `team-${t.team_id}`,
@@ -50,6 +52,7 @@ const OPPONENTS = [
     wins: t.wins,
     win_rate: t.win_rate,
     top_picks: t.top_picks,
+    draft: draftOrder.teams[t.team] ?? null,
   })),
 ]
 
@@ -443,7 +446,13 @@ export default function App() {
             />
             <aside className="sidebar">
               <WinRateMeter blueWinPct={draft.blueWinPct} deltaLog={draft.log} lastDelta={draft.lastDelta} />
-              <TendencyPanel compact opponent={opponent} usedSet={usedNames} />
+              <TendencyPanel
+                compact
+                opponent={opponent}
+                usedSet={usedNames}
+                draft={opponent.draft}
+                cloud9Draft={draftOrder.teams['Cloud9 Kia'] ?? null}
+              />
               <FearlessTracker
                 fearlessOn={config.fearless}
                 gameNumber={gameNumber}
