@@ -303,14 +303,17 @@ export function buildInsights({
   const top = opponent?.top_picks ?? []
 
   // 1. First pick — the opponent's most first-picked champion still open.
-  const fp = (firstPicks ?? []).find((c) => !used.has(c.champion))
+  // Fearless-locked champions are excluded: a champion picked in an
+  // earlier game cannot be banned/picked now, so it must never be
+  // suggested here (QC 6cdb578 Major-1).
+  const fp = (firstPicks ?? []).find((c) => !used.has(c.champion) && !lockedSet?.has(c.champion))
   if (fp) {
     push(
       'first-pick',
       `Ban ${fp.champion} — ${opponent.team} first-picks it in ${formatPct(fp.pick_rate, 0)} of their games (${fp.picks} first picks, ${formatPct(fp.win_rate)} win rate on it${fp.low_sample ? ' — small sample' : ''}), and it is still on the board.`,
     )
   } else {
-    const firstAvailable = top.find((c) => !used.has(c.champion))
+    const firstAvailable = top.find((c) => !used.has(c.champion) && !lockedSet?.has(c.champion))
     if (firstAvailable) {
       push(
         'first-pick',
@@ -392,8 +395,9 @@ export function buildInsights({
   }
 
   // 5. Tendency — opponent's highest-win-rate champion still on the board.
+  // Locked champions excluded (see §1).
   const strong = top
-    .filter((c) => !used.has(c.champion) && c.win_rate >= 0.6 && c.picks >= 10)
+    .filter((c) => !used.has(c.champion) && !lockedSet?.has(c.champion) && c.win_rate >= 0.6 && c.picks >= 10)
     .sort((a, b) => b.win_rate - a.win_rate)[0]
   if (strong) {
     push(
@@ -403,7 +407,8 @@ export function buildInsights({
   }
 
   // 6. Meta — most-picked champion in this game number.
-  const g1 = (gameNumberData ?? []).find((c) => !used.has(c.champion))
+  // Locked champions excluded (see §1).
+  const g1 = (gameNumberData ?? []).find((c) => !used.has(c.champion) && !lockedSet?.has(c.champion))
   if (g1 && gameNumberData.length > 0) {
     push(
       'meta',
