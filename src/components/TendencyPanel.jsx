@@ -104,7 +104,7 @@ function RolePool({ rolePool, usedSet }) {
   )
 }
 
-function TendencyPanel({ champions, cloud9, compact, opponent, usedSet, draft, cloud9Draft }) {
+function TendencyPanel({ champions, cloud9, compact, opponent, usedSet, draft, cloud9Draft, draftLoading }) {
   // Compact mode (Week 2 sidebar, S2): opponent top picks + sample size only.
   if (compact && opponent) {
     return (
@@ -125,6 +125,8 @@ function TendencyPanel({ champions, cloud9, compact, opponent, usedSet, draft, c
               from the GRID per-game draft feed (n = {draft.draft_games} games).
             </p>
           </>
+        ) : draftLoading ? (
+          <p className="panel-note">Loading first-pick data…</p>
         ) : (
           <p className="panel-note">
             No first-pick data for {opponent.team} — the draft-order feed in

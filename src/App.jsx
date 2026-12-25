@@ -2,12 +2,10 @@
  * Screens: S0 Setup -> S1 Draft (20 steps) -> S5 Summary -> next game /
  * series end. State machine lives here; the engine lives in
  * src/engine/draft.js (swap the model there in Week 4, not here). */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import championsRaw from './data/champions.json'
 import byGameNumber from './data/champions-by-game-number.json'
 import cloud9 from './data/cloud9-kia.json'
-import draftOrder from './data/draft-order.json'
-import matchups from './data/matchups.json'
 import meta from './data/meta.json'
 import topTeams from './data/top-teams.json'
 import { roleOf } from './data/champion-roles.js'
@@ -28,7 +26,9 @@ import ChampionGrid from './components/ChampionGrid.jsx'
 import PhaseStepper from './components/PhaseStepper.jsx'
 import WinRateMeter from './components/WinRateMeter.jsx'
 import FearlessTracker from './components/FearlessTracker.jsx'
-import DraftSummary from './components/DraftSummary.jsx'
+// Week 5 polish: summary screen + the two largest aggregate datasets are
+// loaded on demand (see below) instead of inflating the initial bundle.
+const DraftSummary = lazy(() => import('./components/DraftSummary.jsx'))
 import TendencyPanel from './components/TendencyPanel.jsx'
 import './App.css'
 
@@ -45,7 +45,6 @@ const OPPONENTS = [
     wins: cloud9.wins,
     win_rate: cloud9.win_rate,
     top_picks: cloud9.champion_pool,
-    draft: draftOrder.teams[cloud9.team] ?? null,
   },
   ...topTeams.map((t) => ({
     id: `team-${t.team_id}`,
@@ -54,7 +53,6 @@ const OPPONENTS = [
     wins: t.wins,
     win_rate: t.win_rate,
     top_picks: t.top_picks,
-    draft: draftOrder.teams[t.team] ?? null,
   })),
 ]
 
@@ -89,13 +87,45 @@ export default function App() {
   const [enemyPicking, setEnemyPicking] = useState(false)
   const [canUndo, setCanUndo] = useState(false)
   const [highlightName, setHighlightName] = useState(null)
+  // Lazily-loaded aggregate datasets (Week 5 code-split): draft-order.json
+  // (~260 KB, first-pick/role-pool) is only needed once a draft starts;
+  // matchups.json is only needed for summary insights. Dynamic import()
+  // keeps both out of the initial chunk; until they arrive the UI shows a
+  // loading note / insights without the matchup kind, then re-renders.
+  const [draftOrderData, setDraftOrderData] = useState(null)
+  const [matchupsData, setMatchupsData] = useState(null)
   const historyRef = useRef([])
   const enemyTimeoutRef = useRef(null)
 
-  const opponent = useMemo(
+  const baseOpponent = useMemo(
     () => OPPONENTS.find((o) => o.id === config.opponentId) ?? OPPONENTS[0],
     [config.opponentId],
   )
+  const opponent = useMemo(
+    () => ({
+      ...baseOpponent,
+      draft: draftOrderData?.teams[baseOpponent.team] ?? null,
+    }),
+    [baseOpponent, draftOrderData],
+  )
+
+  useEffect(() => {
+    if (screen === 'setup' || draftOrderData) return
+    let cancelled = false
+    import('./data/draft-order.json')
+      .then((m) => { if (!cancelled) setDraftOrderData(m.default) })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [screen, draftOrderData])
+
+  useEffect(() => {
+    if (screen !== 'summary' || matchupsData) return
+    let cancelled = false
+    import('./data/matchups.json')
+      .then((m) => { if (!cancelled) setMatchupsData(m.default) })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [screen, matchupsData])
   const maxGames = config.format === 'BO3' ? 3 : 5
   const winsNeeded = config.format === 'BO3' ? 2 : 3
 
@@ -341,7 +371,7 @@ export default function App() {
       userPicks: draft.picks[config.side],
       enemyPicks: draft.picks[enemySide],
       firstPicks: opponent.draft?.first_picks ?? null,
-      matchups: matchups.pairs,
+      matchups: matchupsData?.pairs ?? {},
       lockedSet,
       lockedCount: config.fearless ? lockedSet.size : 0,
       poolTotal: POOL_TOTAL,
@@ -350,7 +380,7 @@ export default function App() {
       gameStatsByChamp,
       userSide: config.side,
     })
-  }, [screen, opponent, gameNumber, usedNames, draft, config.side, config.fearless, available, gameStatsByChamp, lockedSet])
+  }, [screen, opponent, gameNumber, usedNames, draft, config.side, config.fearless, available, gameStatsByChamp, lockedSet, matchupsData])
 
   const exportText = useCallback(
     (full) => {
@@ -404,16 +434,15 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <div className="logo-mark">FDL</div>
+        <div className="logo-mark" aria-hidden="true">F</div>
         <div className="app-header-title">
           <h1>Fearless Draft Lab</h1>
           <p className="subtitle">
-            LoL draft simulator with Fearless Draft rules, opponent tendencies
-            and live win-rate impact — Cloud9 x JetBrains: Sky&apos;s The Limit
-            Hackathon 2026, Category 2.
+            LoL draft simulator · Fearless Draft rules · opponent tendencies ·
+            live win-rate impact
           </p>
         </div>
-        <span className="badge">Week 4 — data-grounded win-rate model</span>
+        <span className="badge">Sky&apos;s The Limit · Category 2</span>
       </header>
 
       {screen !== 'setup' && (
@@ -478,7 +507,8 @@ export default function App() {
                 opponent={opponent}
                 usedSet={usedNames}
                 draft={opponent.draft}
-                cloud9Draft={draftOrder.teams['Cloud9 Kia'] ?? null}
+                cloud9Draft={draftOrderData?.teams['Cloud9 Kia'] ?? null}
+                draftLoading={!draftOrderData}
               />
               <FearlessTracker
                 fearlessOn={config.fearless}
@@ -496,6 +526,7 @@ export default function App() {
       )}
 
       {screen === 'summary' && (
+        <Suspense fallback={<p className="panel-note">Loading summary…</p>}>
         <DraftSummary
           gameNumber={gameNumber}
           picks={draft.picks}
@@ -514,6 +545,7 @@ export default function App() {
           onBackToSetup={backToSetup}
           canNextGame={currentRecorded && !seriesOver}
         />
+        </Suspense>
       )}
 
       <footer className="app-footer">
