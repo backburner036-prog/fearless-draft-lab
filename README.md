@@ -7,7 +7,11 @@ preparation.
 Entry for **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026** (Category 2:
 LoL Macro Scouting & Draft Management System).
 
-- Devpost: https://cloud9.devpost.com/
+- **Live demo (no login): https://backburner036-prog.github.io/fearless-draft-lab/**
+- Devpost: https://cloud9.devpost.com/ (paste-ready description:
+  [`docs/devpost-description.md`](docs/devpost-description.md))
+- Methodology: [`METHODOLOGY.md`](METHODOLOGY.md) · AI/JetBrains workflow:
+  [`AI_SHOWCASE.md`](AI_SHOWCASE.md)
 - Submission deadline: 12 Jan 2027 11:00 PT (13 Jan 2027 02:00 WIB)
 
 ## What it does
@@ -27,9 +31,11 @@ LoL Macro Scouting & Draft Management System).
    game-number aware, Blue baseline 52.85%; backtested 66.2% out-of-sample
    on Cloud9 Kia games, scripts/backtest-winrate.mjs)*
 5. **"How to Win" insights** — data-backed counter-strategy suggestions
-   (e.g. "Opponent picks Sejuani 70% in Game 1 — ban her and their Fearless
-   Game 2 win-rate drops 15%"). *(Week 4 — full data-driven generator:
-   first-pick tendency, role matchup, Fearless lock effect, model edge)*
+   computed from the actual draft. *(Week 4 — full data-driven generator,
+   7 kinds: first-pick, matchup, fearless, model, tendency, meta, sample;
+   Fearless-locked champions are never suggested)*
+6. **Export** — copy a text report of the game or the full series (picks,
+   bans, win rate, insights) for prep notes.
 
 ## Stack (locked, Week 1)
 
@@ -78,6 +84,8 @@ ever decompressed — and writes aggregate JSON into `src/data/`:
 | `champions-by-game-number.json` | Same, split by series game 1–5 (Fearless relevance) |
 | `cloud9-kia.json` | C9 Kia champion pool, per-player pools, most-faced opponents |
 | `top-teams.json` | 15 most active teams + their top picks |
+| `draft-order.json` | First pick / first ban / top bans / role pools per team (from the GRID per-game `draftActions` feed, 142/142 Cloud9 Kia games valid) |
+| `matchups.json` | 338 same-role champion-vs-champion pairs (n ≥ 8) |
 
 Definitions: a pick = one active roster row; a win = the picker's team won
 the game. A champion can be picked at most once per game, so pick rate =
@@ -89,15 +97,38 @@ Current snapshot (26 Nov 2026): **1,739 finished LoL games** (15 Jan 2025 –
 Rumble 27.5%, Ezreal 24.3%. Cloud9 Kia's most picked: Corki (24, 75% WR),
 Ezreal (22), Renekton (21).
 
+## Methodology (summary)
+
+Win-rate model v2: Blue baseline **52.85%** (919/1,739 games), champion
+edges from win rates shrunk toward 50% (game-number aware, so Fearless
+pool-shrink is measured in the data), one calibrated parameter. Backtest
+out-of-sample (time split 15 Feb 2026): **66.2% (47/71), Brier 0.241** vs
+59.2% always-Cloud9. The ban-denial term is a labelled heuristic (the meta
+data carries no bans, so it cannot be backtested), and Game 3 is the
+model's weak spot (55.6%). Full write-up, limitations included:
+[`METHODOLOGY.md`](METHODOLOGY.md).
+
 ## Built with JetBrains
 
-- WebStorm + JetBrains Air + AI Coding Agent Junie (tooling write-up in
-  `AI_SHOWCASE.md` once the build lands). Trial codes arrive ~3 Dec 2026;
-  until then the build uses the WebStorm trial/EAP. The `.idea/`, `.junie/`
-  and `.air/` folders will be committed as proof of JetBrains usage.
+- **WebStorm** — IDE for the codebase; project files committed in `.idea/`
+  (activated offline, licence valid until 31 Jan 2027).
+- **Junie CLI** — JetBrains AI coding agent, run headless (BYOK); project
+  rules in `.junie/guidelines.md` (build/lint commands, never-commit-raw-
+  GRID rule, Fearless locking rule).
+- No `.air/` folder: JetBrains Air was not part of this workflow, so it is
+  not claimed. Full story: [`AI_SHOWCASE.md`](AI_SHOWCASE.md).
 
 ## Status
 
-Week 1 done: stack locked + builds, tendency extraction from GRID meta CSVs,
-opponent tendency panel live in the app. Next: draft engine + Fearless mode
-(Weeks 2–3, see `docs/design/wireframe.md` for the component map).
+Weeks 1–5 done: stack + tendency extraction (W1), draft engine + Fearless
+mode (W2), visual polish vs mockup (W3), First Pick/Role Pool + data-
+grounded win-rate model + 7-kind insight generator (W4), bundle
+code-split (initial JS 548 kB → 361 kB) + public GitHub Pages demo +
+write-ups (W5). Demo deploys automatically from `main` via
+`.github/workflows/deploy-pages.yml`.
+
+## Licence
+
+MIT — see [`LICENSE`](LICENSE). Original monogram marks only; no
+Riot/Cloud9 artwork. Aggregate statistics derived from GRID starter data;
+raw GRID data is not included and must not be redistributed.
