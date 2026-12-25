@@ -22,8 +22,9 @@ pro-match data.
 
 - **Interactive draft simulator** — the standard 20-step LoL pick/ban
   order, play as Blue or Red, BO3/BO5 series tracking, a 30-second phase
-  timer with auto-pick on expiry, one-step undo, and a "Simulate enemy"
-  button (the enemy also moves on its own).
+  timer with auto-pick on expiry, one-step undo, and a "Skip enemy wait"
+  button (the enemy moves on its own after 1.2 seconds; the button just
+  skips the wait).
 - **Fearless Draft mode** — champions picked in earlier games are locked
   out of later games, with a per-game lock tracker and a live pool
   counter so you can feel the pool shrink in Game 3 / Game 5.
@@ -54,10 +55,11 @@ pro-match data.
 Only **aggregate statistics** are in the repository (`src/data/*.json`).
 Raw GRID data was processed outside the repo and is never committed —
 enforced by a leak check before every push. Where the data cannot
-support a number (e.g. first-pick data for teams outside the Cloud9 Kia
-slice, or the model's weak Game 3 accuracy of 55.6%), the app and the
-methodology say so explicitly. Full details: `METHODOLOGY.md` in the
-repo.
+support a number (e.g. the model's weak Game 3 accuracy of 55.6%), the
+app and the methodology say so explicitly. First-pick coverage spans
+41 teams — all 16 selectable opponents included — and a team outside
+that coverage would get an explicit no-data note instead of invented
+numbers. Full details: `METHODOLOGY.md` in the repo.
 
 ### Built with JetBrains
 

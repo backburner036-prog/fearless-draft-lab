@@ -289,7 +289,9 @@ export function buildInsights({
   userPicks,
   enemyPicks,
   firstPicks,
+  firstPicksState = 'ready',
   matchups,
+  matchupsState = 'ready',
   lockedSet,
   lockedCount,
   poolTotal,
@@ -315,13 +317,22 @@ export function buildInsights({
   } else {
     const firstAvailable = top.find((c) => !used.has(c.champion) && !lockedSet?.has(c.champion))
     if (firstAvailable) {
-      // Fallback when the opponent has no first-pick data: kind is
-      // 'tendency', not 'first-pick' — the suggestion is about a general
-      // top pick, and labelling it FIRST PICK would be misleading
-      // (QC 6cdb578 Minor-1).
+      // Fallback when no first-pick row is usable: kind is 'tendency',
+      // not 'first-pick' — the suggestion is about a general top pick,
+      // and labelling it FIRST PICK would be misleading (QC 6cdb578
+      // Minor-1). The reason must be honest (QC Week 5 Minor-1): only
+      // claim "no first-pick data for this team" when the dataset loaded
+      // and the team is genuinely absent; a failed/still-loading chunk
+      // is labelled as such instead.
+      const reason =
+        firstPicksState === 'error'
+          ? 'top pick — first-pick data failed to load, so this uses overall pick rate'
+          : firstPicksState === 'loading'
+            ? 'top pick — first-pick data still loading, so this uses overall pick rate'
+            : 'top pick — no first-pick data for this team'
       push(
         'tendency',
-        `Ban ${firstAvailable.champion} — ${opponent.team} picks it in ${formatPct(firstAvailable.pick_rate, 0)} of their games (${firstAvailable.picks} picks; top pick — no first-pick data for this team), and it is still on the board.`,
+        `Ban ${firstAvailable.champion} — ${opponent.team} picks it in ${formatPct(firstAvailable.pick_rate, 0)} of their games (${firstAvailable.picks} picks; ${reason}), and it is still on the board.`,
       )
     }
   }
@@ -349,6 +360,14 @@ export function buildInsights({
       userWr >= 0.5
         ? `Matchup edge — your ${user.champion} vs their ${enemy.champion} (${user.role}): ${user.champion} has won ${formatPct(userWr)} across ${games} games. Press this lane.`
         : `Matchup warning — your ${user.champion} vs their ${enemy.champion} (${user.role}): ${user.champion} has won only ${formatPct(userWr)} across ${games} games. Play safe and look for help elsewhere.`,
+    )
+  } else if (matchupsState === 'error') {
+    // QC Week 5 Minor-1: a failed matchups chunk must not silently drop
+    // the matchup insight — say it failed instead of implying there is
+    // no matchup edge. ('loading' stays silent: it recomputes on arrival.)
+    push(
+      'matchup',
+      'Matchup data failed to load, so no head-to-head lane insight is shown for this draft. Reload the page to retry.',
     )
   }
 

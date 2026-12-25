@@ -159,7 +159,7 @@ Semua font gratis (Google Fonts, OFL) — boleh di-bundle atau pakai system fall
 |---|---|---|
 | **S0 Setup (kosong)** | Form setup di tengah: pilih sisi, lawan, BO3/BO5, toggle Fearless, tombol "Start Draft" | Semua field bisa diubah; belum ada board |
 | **S1 Draft berjalan** | Board + grid + sidebar aktif; giliran + timer jalan | Klik champion → pilih → Confirm; Undo (1 langkah); filter role/search |
-| **S1 lawan giliran (simulasi)** | Banner "Enemy is picking…" + grid terkunci 1,2 dtk lalu lawan auto-pick | Tunggu / Skip sim (tombol "Simulate enemy") |
+| **S1 lawan giliran (simulasi)** | Banner "Enemy is picking…" + grid terkunci 1,2 dtk lalu lawan auto-pick | Tunggu / Skip sim (tombol "Skip enemy wait") |
 | **S4 Fearless antar-game** | Pool menyusut, chip terkunci, tab game pindah | "Start Game 2" (pool sudah disaring) |
 | **S5 Draft selesai** | Overlay ringkasan: komposisi 5v5, win-rate final, 3 insight, tombol aksi | Next Game / Export (salin teks) / New Draft / Back to Setup |
 | **Seri selesai** | Banner pemenang seri + rekap per game | Export full report / New Series |

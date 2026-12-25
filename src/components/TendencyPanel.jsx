@@ -104,7 +104,7 @@ function RolePool({ rolePool, usedSet }) {
   )
 }
 
-function TendencyPanel({ champions, cloud9, compact, opponent, usedSet, draft, cloud9Draft, draftLoading }) {
+function TendencyPanel({ champions, cloud9, compact, opponent, usedSet, draft, cloud9Draft, draftLoading, draftError, onRetryDraft }) {
   // Compact mode (Week 2 sidebar, S2): opponent top picks + sample size only.
   if (compact && opponent) {
     return (
@@ -125,6 +125,27 @@ function TendencyPanel({ champions, cloud9, compact, opponent, usedSet, draft, c
               from the GRID per-game draft feed (n = {draft.draft_games} games).
             </p>
           </>
+        ) : draftError ? (
+          <div className="load-error" role="alert">
+            <p className="panel-note">
+              First-pick and role-pool data failed to load (network drop, or
+              this page is stale after a redeploy) — {opponent.team} does
+              have this data; it just did not arrive. Top picks above are
+              unaffected.
+            </p>
+            <div className="load-error-actions">
+              <button type="button" className="btn ghost" onClick={onRetryDraft}>
+                Retry
+              </button>
+              <button
+                type="button"
+                className="btn ghost"
+                onClick={() => window.location.reload()}
+              >
+                Reload page
+              </button>
+            </div>
+          </div>
         ) : draftLoading ? (
           <p className="panel-note">Loading first-pick data…</p>
         ) : (

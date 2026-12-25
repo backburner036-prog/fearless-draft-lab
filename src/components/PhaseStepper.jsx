@@ -46,8 +46,14 @@ export default function PhaseStepper({
             <span className="enemy-banner" role="status">
               {enemyPicking ? 'Enemy is picking…' : 'Enemy turn'}
             </span>
-            <button type="button" className="btn ghost" onClick={onSimulateEnemy} disabled={!enemyPicking}>
-              Simulate enemy
+            <button
+              type="button"
+              className="btn ghost"
+              onClick={onSimulateEnemy}
+              disabled={!enemyPicking}
+              title="The enemy moves on its own after 1.2s — this just skips the wait"
+            >
+              Skip enemy wait
             </button>
           </>
         ) : (

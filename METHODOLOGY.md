@@ -38,9 +38,11 @@ The meta CSVs carry no pick order and no bans, so first-pick tendencies
 cannot come from them. They come from the GRID per-series event feed:
 each game has an ordered `draftActions` list (ban/pick, team, champion).
 Parsing the Cloud9 Kia series gave **142/142 valid games** (10 picks +
-10 bans each). Coverage is honest about its limits: draft-order data
-exists for Cloud9 Kia and the teams it faced in this slice; for other
-opponents the panel says so instead of inventing numbers. Role Pool is
+10 bans each). The draft-order aggregate covers 41 teams (Cloud9 Kia
+and the teams it faced in this slice), which includes all 16 opponents
+selectable in the app, so every selectable opponent gets real
+first-pick numbers; a team outside that coverage would get an explicit
+no-data note instead of invented numbers. Role Pool is
 computed from roster data — a player's role is the mode of the mapped
 roles of the champions they play, so flex picks count toward the role
 their player actually fills.
@@ -122,8 +124,9 @@ generator never tells you to ban a champion that is already locked out.
   individual champion strength; it does not capture synergy, counters
   beyond the matchup insight, player form, or patch-specific shifts
   beyond what the aggregates contain.
-- **Draft-order coverage is partial** (Cloud9 Kia + teams it faced);
-  other opponents get an explicit "no first-pick data" note.
+- **Draft-order coverage is 41 teams** (Cloud9 Kia + teams it faced),
+  covering all 16 selectable opponents; a team outside that coverage
+  would get an explicit "no first-pick data" note.
 - **Enemy simulation is deterministic tendency play** (most-picked
   available champion; bans remove the highest-edge champion), not a
   learned opponent model.

@@ -30,6 +30,7 @@ import FearlessTracker from './components/FearlessTracker.jsx'
 // loaded on demand (see below) instead of inflating the initial bundle.
 const DraftSummary = lazy(() => import('./components/DraftSummary.jsx'))
 import TendencyPanel from './components/TendencyPanel.jsx'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
 import './App.css'
 
 const CHAMPIONS = championsRaw
@@ -92,8 +93,15 @@ export default function App() {
   // matchups.json is only needed for summary insights. Dynamic import()
   // keeps both out of the initial chunk; until they arrive the UI shows a
   // loading note / insights without the matchup kind, then re-renders.
+  // QC Week 5 Minor-1: a failed chunk fetch (offline, stale page after a
+  // redeploy) is a distinct state from "still loading" and from "team has
+  // no data" — the UI must say it failed and offer retry/reload instead
+  // of a permanent "Loading…" or a false "no first-pick data" claim.
   const [draftOrderData, setDraftOrderData] = useState(null)
+  const [draftOrderError, setDraftOrderError] = useState(false)
+  const [draftOrderAttempt, setDraftOrderAttempt] = useState(0)
   const [matchupsData, setMatchupsData] = useState(null)
+  const [matchupsError, setMatchupsError] = useState(false)
   const historyRef = useRef([])
   const enemyTimeoutRef = useRef(null)
 
@@ -113,17 +121,30 @@ export default function App() {
     if (screen === 'setup' || draftOrderData) return
     let cancelled = false
     import('./data/draft-order.json')
-      .then((m) => { if (!cancelled) setDraftOrderData(m.default) })
-      .catch(() => {})
+      .then((m) => {
+        if (cancelled) return
+        setDraftOrderData(m.default)
+        setDraftOrderError(false)
+      })
+      .catch(() => { if (!cancelled) setDraftOrderError(true) })
     return () => { cancelled = true }
-  }, [screen, draftOrderData])
+  }, [screen, draftOrderData, draftOrderAttempt])
+
+  const retryDraftOrder = useCallback(() => {
+    setDraftOrderError(false)
+    setDraftOrderAttempt((n) => n + 1)
+  }, [])
 
   useEffect(() => {
     if (screen !== 'summary' || matchupsData) return
     let cancelled = false
     import('./data/matchups.json')
-      .then((m) => { if (!cancelled) setMatchupsData(m.default) })
-      .catch(() => {})
+      .then((m) => {
+        if (cancelled) return
+        setMatchupsData(m.default)
+        setMatchupsError(false)
+      })
+      .catch(() => { if (!cancelled) setMatchupsError(true) })
     return () => { cancelled = true }
   }, [screen, matchupsData])
   const maxGames = config.format === 'BO3' ? 3 : 5
@@ -371,7 +392,15 @@ export default function App() {
       userPicks: draft.picks[config.side],
       enemyPicks: draft.picks[enemySide],
       firstPicks: opponent.draft?.first_picks ?? null,
+      // 'error'/'loading' keep insights from claiming "no first-pick data"
+      // when the chunk merely failed or has not arrived yet (Minor-1).
+      firstPicksState: draftOrderData
+        ? 'ready'
+        : draftOrderError
+          ? 'error'
+          : 'loading',
       matchups: matchupsData?.pairs ?? {},
+      matchupsState: matchupsData ? 'ready' : matchupsError ? 'error' : 'loading',
       lockedSet,
       lockedCount: config.fearless ? lockedSet.size : 0,
       poolTotal: POOL_TOTAL,
@@ -380,7 +409,7 @@ export default function App() {
       gameStatsByChamp,
       userSide: config.side,
     })
-  }, [screen, opponent, gameNumber, usedNames, draft, config.side, config.fearless, available, gameStatsByChamp, lockedSet, matchupsData])
+  }, [screen, opponent, gameNumber, usedNames, draft, config.side, config.fearless, available, gameStatsByChamp, lockedSet, matchupsData, draftOrderData, draftOrderError, matchupsError])
 
   const exportText = useCallback(
     (full) => {
@@ -508,7 +537,9 @@ export default function App() {
                 usedSet={usedNames}
                 draft={opponent.draft}
                 cloud9Draft={draftOrderData?.teams['Cloud9 Kia'] ?? null}
-                draftLoading={!draftOrderData}
+                draftLoading={!draftOrderData && !draftOrderError}
+                draftError={draftOrderError && !draftOrderData}
+                onRetryDraft={retryDraftOrder}
               />
               <FearlessTracker
                 fearlessOn={config.fearless}
@@ -526,6 +557,12 @@ export default function App() {
       )}
 
       {screen === 'summary' && (
+        <ErrorBoundary
+          key={`summary-${gameNumber}`}
+          title="Draft summary failed to load"
+          message="The summary screen could not be downloaded (network drop, or this page is stale after a redeploy). Reloading fetches the current version; going back to setup starts a fresh series."
+          onBackToSetup={backToSetup}
+        >
         <Suspense fallback={<p className="panel-note">Loading summary…</p>}>
         <DraftSummary
           gameNumber={gameNumber}
@@ -546,6 +583,7 @@ export default function App() {
           canNextGame={currentRecorded && !seriesOver}
         />
         </Suspense>
+        </ErrorBoundary>
       )}
 
       <footer className="app-footer">
