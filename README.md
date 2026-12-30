@@ -1,5 +1,7 @@
 # Fearless Draft Lab
 
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) [![Deploy demo to GitHub Pages](https://github.com/backburner036-prog/fearless-draft-lab/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/backburner036-prog/fearless-draft-lab/actions/workflows/deploy-pages.yml)
+
 A League of Legends draft simulator with **Fearless Draft** rules, opponent
 pick/ban tendencies, and live win-rate impact — built for coaches' pre-match
 preparation.
