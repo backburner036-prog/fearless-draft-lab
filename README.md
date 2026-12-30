@@ -138,3 +138,5 @@ Riot/Cloud9 artwork. Aggregate statistics derived from GRID starter data;
 raw GRID data is not included and must not be redistributed.
 
 **Docs:** [Development guide](docs/DEVELOPMENT.md)
+
+**Docs:** [Troubleshooting](docs/TROUBLESHOOTING.md)
